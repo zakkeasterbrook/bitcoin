@@ -2,8 +2,6 @@
 
 I run my own unpruned Bitcoin Core node. This is where I keep my block parsers, notes on early miners, and copies of early Bitcoin files.
 
-I lost all my BTC in a tragic boating accident.
-
 Blocks 264 and 265 are a good place to start. Their timestamps are 71 seconds apart. A published mining script reported 630 seconds for that pair. I traced the extra 559 seconds to the line that picked the starting timestamp. You can rerun the comparison on the first 50,000 headers. [Timing audit](chain-analysis/patoshi-timing.md)
 
 ## At the command line
@@ -33,3 +31,10 @@ The [original files](archives/originals/README.md), [papers](papers/README.md), 
 [Timeline](TIMELINE.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [Verification runs](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml)
 
 I used AI tools for parts of the analysis and code.
+
+<details>
+<summary>Favorite Bitcoin joke</summary>
+
+“I lost all my BTC in a tragic boating accident.”
+
+</details>

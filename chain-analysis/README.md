@@ -4,4 +4,4 @@ December 5, 2026 audit: 182 original rewards (9,100 BTC) in a spending series th
 
 Blocks 30163, 30178 and 30255 share height minus extraNonce = 30055. Counter matches are evidence for candidate mining sessions, not proof of identity.
 
-An October 4, 2010 transaction in block 83490 combines two inputs associated with a likely NewLibertyStandard customer and rewards from blocks 27552 and 28635. All four input signatures were verified in the audit. Custody or shared signing remain possible.
+An October 4, 2010 transaction in block 83490 combines two inputs examined in the [NewLibertyStandard study](new-liberty-standard.md) and rewards from blocks 27552 and 28635. All four input signatures were verified in the audit. Custody or shared signing remain possible.
