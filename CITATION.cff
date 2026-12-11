@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: Cite the specific dated audit or tool when using this repository.
+title: Bitcoin technical archive
+authors:
+  - family-names: Easterbrook
+    given-names: Zakk
+repository-code: https://github.com/zakkeasterbrook/bitcoin
