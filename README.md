@@ -1,6 +1,8 @@
 # Bitcoin
 
-I mine Bitcoin and run an unpruned full node. This is where I keep my block parsers, mining notes, and copies of early Bitcoin files.
+I run my own unpruned Bitcoin Core node. This is where I keep my block parsers, notes on early miners, and copies of early Bitcoin files.
+
+I lost all my BTC in a tragic boating accident.
 
 Blocks 264 and 265 are a good place to start. Their timestamps are 71 seconds apart. A published mining script reported 630 seconds for that pair. I traced the extra 559 seconds to the line that picked the starting timestamp. You can rerun the comparison on the first 50,000 headers. [Timing audit](chain-analysis/patoshi-timing.md)
 
