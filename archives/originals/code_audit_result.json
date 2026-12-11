@@ -1,0 +1,121 @@
+{
+  "operation": "read-only comparison; no archived code executed",
+  "normalization": "replace CRLF with LF, no other changes",
+  "member_path_normalization": "Remove only optional bitcoin-nov08/ prefix; reject absolute paths, parent traversal, extra nesting, and duplicate normalized names; never extract to disk",
+  "archives": {
+    "old": {
+      "bytes": 21509,
+      "md5": "6884e5046285913c1a93ae071bcc763a",
+      "sha1": "410bc2e605e6b3152ba799967020b9a64516243a",
+      "sha256": "4920c1e66d617b7caa3c964d549c76c016cc0b3e6689b485ce130f07334cb8a9"
+    },
+    "current": {
+      "bytes": 31830,
+      "md5": "232aaa88ca9874583adcfdbf226c2be7",
+      "sha1": "bfb12761d38513239aabb777532be4c056c172a6",
+      "sha256": "ababfeb72cf82ede27fd86a0eb330f3738afd7c5c9595e44a43570f32fcba5d7"
+    },
+    "article_linked": {
+      "bytes": 24930,
+      "md5": "7971fa6df9d192e295cf5160d5e181db",
+      "sha1": "27778468cf9bd4d16a8fe12412518bb9fe4dfffe",
+      "sha256": "8f29f6b3f438e003022bf412316b3b3d233e1bd6d4db0151b4af9c1991ac7a69"
+    }
+  },
+  "members": {
+    "old": [
+      "main.cpp",
+      "main.h",
+      "node.cpp"
+    ],
+    "current": [
+      "main.cpp",
+      "main.h",
+      "node.cpp",
+      "node.h",
+      "readme.txt"
+    ],
+    "article_linked": [
+      "main.cpp",
+      "main.h",
+      "node.cpp",
+      "node.h"
+    ]
+  },
+  "main_cpp": {
+    "old": {
+      "bytes": 37166,
+      "md5": "1ade13b0851193187e031cf3292ef786",
+      "sha1": "61ddb3fb454db7c136b23c572a91abe2dda62e70",
+      "sha256": "62c909da633ef8f2958bae815917e466106c37c75181d113507a30f8e90544a7",
+      "lines": 1307
+    },
+    "current": {
+      "bytes": 66174,
+      "md5": "06a5b0e92adb33d5235c4854439957e8",
+      "sha1": "df0ab2690ed8c09e19d06132e0f8712c3cfe43a1",
+      "sha256": "b15744d2478999fd3fd646f505a72e28752a9a0a9fb87e5d9dd3e379250dd498",
+      "lines": 2261
+    },
+    "article_linked": {
+      "bytes": 37166,
+      "md5": "1ade13b0851193187e031cf3292ef786",
+      "sha1": "61ddb3fb454db7c136b23c572a91abe2dda62e70",
+      "sha256": "62c909da633ef8f2958bae815917e466106c37c75181d113507a30f8e90544a7",
+      "lines": 1307
+    },
+    "old_is_normalized_exact_prefix": true,
+    "article_linked_is_byte_identical_to_old": true,
+    "article_linked_is_normalized_exact_prefix": true,
+    "missing_lines": 954,
+    "missing_normalized_bytes": 26747,
+    "old_miner_definition_lines": [],
+    "current_miner_definition_lines": [
+      1864
+    ],
+    "article_linked_miner_definition_lines": [],
+    "old_sha256_call_count": 0,
+    "current_sha256_call_count": 3,
+    "article_linked_sha256_call_count": 0
+  },
+  "other_common_files": {
+    "main.h": {
+      "old": {
+        "bytes": 28083,
+        "md5": "3cf00fe06361bd63aac040e254853368",
+        "sha1": "814dbd9fb6cd01815b2cb4bcc30d355a932db8c5",
+        "sha256": "59c11e978892d207ed5c7821c9b348de4c24816fa8924c998482c5a2e99641d3"
+      },
+      "current": {
+        "bytes": 29219,
+        "md5": "c610f6275a581e896e58f8817ad5a1c1",
+        "sha1": "f20c4d0889a9b9d0b47683ba667fa44e253ab8ee",
+        "sha256": "47983339faeef9af50ad1b77bfaf649ac3b320506cb15bb7ad2f9824ec678816"
+      },
+      "equal_after_CRLF_normalization": true
+    },
+    "node.cpp": {
+      "old": {
+        "bytes": 27250,
+        "md5": "5b2c04e5ae1774ad80daab9c576f81dc",
+        "sha1": "3714498cacec108012993cb3a1be76eac85f92ff",
+        "sha256": "42a84c5b1de761d8acaef796b65c98bedbbbf2237b880a6a8d87615b65f6aeb0"
+      },
+      "current": {
+        "bytes": 28112,
+        "md5": "45764bed6f9d798d442459f35f44e163",
+        "sha1": "36d350de2b26d0c343a84103442a3672558b590e",
+        "sha256": "f2f3ec5440b6832fe4a23b8e8898d336e77af54b17d384c738e0cbe68050cf62"
+      },
+      "equal_after_CRLF_normalization": true
+    }
+  },
+  "limitations": [
+    "The current tgz is an SNI repackaging, not an independent original witness.",
+    "Matching hashes establish artifact identity, not authorship or a capture date.",
+    "The prefix comparison establishes missing source in the old representation.",
+    "The article-linked archive was retrieved on 2026-11-25; its bytes reproduce the article's two absence claims, but the author's actual downloaded file and workflow are unknown.",
+    "The current archive was obtained from a hash-matching mirror, not a successful direct download from SNI's CDN.",
+    "The historical mechanism and public-coverage assessment require the accompanying source record."
+  ]
+}

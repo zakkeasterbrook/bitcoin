@@ -1,0 +1,218 @@
+{
+  "status": "PASS",
+  "source_check": "Fetched and SHA256-verified pinned source JSON and five raw email copies",
+  "total_records": 72,
+  "comparable_records": 49,
+  "records_without_original_date": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "offset_counts_seconds": {
+    "0": 40,
+    "420": 9
+  },
+  "affected_p2p_records": [
+    {
+      "id": 64,
+      "source": "p2p-research",
+      "sender": "Satoshi Nakamoto",
+      "satoshi_id": 35,
+      "source_id": "001347",
+      "original_date": "Wed Feb 11 23:30:54 CET 2009",
+      "correct_utc": "2009-02-11T22:30:54Z",
+      "stored_utc": "2009-02-11T22:37:54Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 65,
+      "source": "p2p-research",
+      "sender": "Michel Bauwens",
+      "satoshi_id": null,
+      "source_id": "001348",
+      "original_date": "Thu Feb 12 03:08:30 CET 2009",
+      "correct_utc": "2009-02-12T02:08:30Z",
+      "stored_utc": "2009-02-12T02:15:30Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 66,
+      "source": "p2p-research",
+      "sender": "Martien van Steenbergen",
+      "satoshi_id": null,
+      "source_id": "001355",
+      "original_date": "Thu Feb 12 08:40:53 CET 2009",
+      "correct_utc": "2009-02-12T07:40:53Z",
+      "stored_utc": "2009-02-12T07:47:53Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 67,
+      "source": "p2p-research",
+      "sender": "Satoshi Nakamoto",
+      "satoshi_id": 36,
+      "source_id": "001356",
+      "original_date": "Thu Feb 12 20:01:24 CET 2009",
+      "correct_utc": "2009-02-12T19:01:24Z",
+      "stored_utc": "2009-02-12T19:08:24Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 68,
+      "source": "p2p-research",
+      "sender": "Martien van Steenbergen",
+      "satoshi_id": null,
+      "source_id": "001357",
+      "original_date": "Thu Feb 12 21:01:03 CET 2009",
+      "correct_utc": "2009-02-12T20:01:03Z",
+      "stored_utc": "2009-02-12T20:08:03Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 69,
+      "source": "p2p-research",
+      "sender": "Satoshi Nakamoto",
+      "satoshi_id": 37,
+      "source_id": "001362",
+      "original_date": "Fri Feb 13 03:31:20 CET 2009",
+      "correct_utc": "2009-02-13T02:31:20Z",
+      "stored_utc": "2009-02-13T02:38:20Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 70,
+      "source": "p2p-research",
+      "sender": "Michel Bauwens",
+      "satoshi_id": null,
+      "source_id": "001366",
+      "original_date": "Fri Feb 13 07:12:18 CET 2009",
+      "correct_utc": "2009-02-13T06:12:18Z",
+      "stored_utc": "2009-02-13T06:19:18Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 71,
+      "source": "p2p-research",
+      "sender": "Satoshi Nakamoto",
+      "satoshi_id": 38,
+      "source_id": "001370",
+      "original_date": "Fri Feb 13 19:29:45 CET 2009",
+      "correct_utc": "2009-02-13T18:29:45Z",
+      "stored_utc": "2009-02-13T18:36:45Z",
+      "delta_seconds": 420
+    },
+    {
+      "id": 72,
+      "source": "p2p-research",
+      "sender": "Satoshi Nakamoto",
+      "satoshi_id": 39,
+      "source_id": "001371",
+      "original_date": "Fri Feb 13 19:45:41 CET 2009",
+      "correct_utc": "2009-02-13T18:45:41Z",
+      "stored_utc": "2009-02-13T18:52:41Z",
+      "delta_seconds": 420
+    }
+  ],
+  "raw_header_crosschecks": [
+    {
+      "satoshi_id": 35,
+      "date_utc": "2009-02-11T22:30:54Z",
+      "message_id_hex_decoded_utc": "2009-02-11T22:30:54Z",
+      "matches_corrected_source": true
+    },
+    {
+      "satoshi_id": 36,
+      "date_utc": "2009-02-12T19:01:24Z",
+      "message_id_hex_decoded_utc": "2009-02-12T19:01:24Z",
+      "matches_corrected_source": true
+    },
+    {
+      "satoshi_id": 37,
+      "date_utc": "2009-02-13T02:31:20Z",
+      "message_id_hex_decoded_utc": "2009-02-13T02:31:20Z",
+      "matches_corrected_source": true
+    },
+    {
+      "satoshi_id": 38,
+      "date_utc": "2009-02-13T18:29:45Z",
+      "message_id_hex_decoded_utc": "2009-02-13T18:29:45Z",
+      "matches_corrected_source": true
+    },
+    {
+      "satoshi_id": 39,
+      "date_utc": "2009-02-13T18:45:41Z",
+      "message_id_hex_decoded_utc": "2009-02-13T18:45:41Z",
+      "matches_corrected_source": true
+    }
+  ],
+  "downstream_checks": [
+    {
+      "satoshi_id": 35,
+      "unix_seconds": 1234391874,
+      "downstream_utc": "2009-02-11T22:37:54Z",
+      "correct_utc": "2009-02-11T22:30:54Z",
+      "same_utc_hour": true,
+      "same_utc_half_hour": true
+    },
+    {
+      "satoshi_id": 36,
+      "unix_seconds": 1234465704,
+      "downstream_utc": "2009-02-12T19:08:24Z",
+      "correct_utc": "2009-02-12T19:01:24Z",
+      "same_utc_hour": true,
+      "same_utc_half_hour": true
+    },
+    {
+      "satoshi_id": 37,
+      "unix_seconds": 1234492700,
+      "downstream_utc": "2009-02-13T02:38:20Z",
+      "correct_utc": "2009-02-13T02:31:20Z",
+      "same_utc_hour": true,
+      "same_utc_half_hour": true
+    },
+    {
+      "satoshi_id": 38,
+      "unix_seconds": 1234550205,
+      "downstream_utc": "2009-02-13T18:36:45Z",
+      "correct_utc": "2009-02-13T18:29:45Z",
+      "same_utc_hour": true,
+      "same_utc_half_hour": false
+    },
+    {
+      "satoshi_id": 39,
+      "unix_seconds": 1234551161,
+      "downstream_utc": "2009-02-13T18:52:41Z",
+      "correct_utc": "2009-02-13T18:45:41Z",
+      "same_utc_hour": true,
+      "same_utc_half_hour": true
+    }
+  ],
+  "downstream_retrieval_limit": "Search/web open succeeded; direct local HTTP returned403. These are extracted metadata values, not a hash-verified full local download.",
+  "interpretation_limits": [
+    "This is an archival normalization error, not evidence of Satoshi's physical location.",
+    "Message-ID agreement is corroborating metadata, not a cryptographic authorship proof.",
+    "A historical timezone-library misuse could explain +420 seconds; original importer not recovered.",
+    "All five Satoshi events retain their UTC hour and date; one crosses a UTC half-hour boundary.",
+    "Live downstream JSON was checked through web retrieval; the bundled values are not a full raw snapshot."
+  ]
+}

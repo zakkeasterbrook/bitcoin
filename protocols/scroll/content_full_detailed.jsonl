@@ -1,0 +1,510 @@
+{"t":"meta","id":"meta.protocol","v":{"format":"scroll-content-jsonl","version":"0.1","language":"en","document_type":"whitepaper","canonical_source":true,"title":"Scroll: A Permanent Reconstruction Network for Verifiable Human Records","subtitle":"Genesis Whitepaper Draft v0.1","author_display":"Solomon","originator":"Zakk Easterbrook","draft_date":"2026-05-04","intended_package":"scroll-genesis-whitepaper.scroll","note":"This is the long-form canonical content stream for the Scroll genesis whitepaper."}}
+{"t":"title","id":"title","v":"Scroll: A Permanent Reconstruction Network for Verifiable Human Records"}
+{"t":"subtitle","id":"subtitle","v":"Genesis Whitepaper Draft v0.1"}
+{"t":"authors","id":"authors","v":[{"role":"primary_author","name":"Solomon","author_id":"scrollpub:pending"},{"role":"originator","name":"Zakk Easterbrook","author_id":"scrollpub:pending"}]}
+{"t":"date","id":"date.genesis-draft","v":"2026-05-04"}
+{"t":"status","id":"status","v":"Protocol design / implementation target"}
+{"t":"keywords","id":"keywords","v":["Scroll","permanent records","structured documents","proof of preservation","reconstructability","blind storage","Bitcoin anchoring","fractional ownership","multi-author signatures","machine-readable documents","decentralized archive"]}
+{"t":"h1","id":"h1.abstract","v":"Abstract"}
+{"t":"p","id":"abstract.1","v":[{"t":"text","v":"Scroll is a protocol for creating, signing, owning, transferring, preserving, and reconstructing verifiable human records."}]}
+{"t":"p","id":"abstract.2","v":[{"t":"text","v":"At the center of the system is a .scroll file: a portable document package containing structured content, manifest hashes, proof data, author signatures, ownership metadata, rendering instructions, and optional assets such as photos, diagrams, scans, tables, audio, video, source files, or attachments."}]}
+{"t":"p","id":"abstract.3","v":[{"t":"text","v":"Unlike a PDF, which primarily stores how a document looks, a Scroll stores what a document is. Titles are titles. Paragraphs are paragraphs. Citations are citations. Equations are equations. Images are verified assets. Tables are structured data. The document is born machine-readable."}]}
+{"t":"p","id":"abstract.4","v":[{"t":"text","v":"The larger Scroll network surrounds that document object with a decentralized preservation layer. Before public network hosting, a Scroll package may be compressed, padded, encrypted, split into shards, and distributed as blind encrypted data. Nodes store meaningless ciphertext blobs, not readable documents. A node does not need to know what it hosts. It only needs to prove that it can serve the exact encrypted bytes needed to reconstruct the original."}]}
+{"t":"p","id":"abstract.5","v":[{"t":"text","v":"A Scroll Archive Chain records existence, names, ownership transfers, fractional ownership, host commitments, challenge responses, retrieval receipts, reconstruction tests, reward epochs, and Bitcoin anchors. The chain does not store full documents. It stores the public memory of what must exist and how to verify it. The actual encrypted data is hosted by nodes."}]}
+{"t":"p","id":"abstract.6","v":[{"t":"text","v":"Scroll introduces Proof-of-Preservation: a useful-work reward model where nodes earn by storing, serving, repairing, and helping reconstruct encrypted Scroll data. Unlike proof-of-work, Scroll does not reward meaningless computation. Unlike simple file sharing, Scroll continuously measures whether each record remains reconstructable."}]}
+{"t":"p","id":"abstract.7","v":[{"t":"text","v":"The first Scroll should be this whitepaper itself, published as the genesis .scroll, included in block zero of the Scroll Archive Chain, hosted by the first node, mirrored by future archive nodes, and anchored to Bitcoin as an external timestamp witness."}]}
+{"t":"quote","id":"quote.abstract.1","v":"A Scroll is not online because a server hosts it. A Scroll is alive because the network can still reconstruct it."}
+{"t":"h1","id":"h1.opening","v":"1. Opening"}
+{"t":"p","id":"opening.1","v":[{"t":"text","v":"The document has been trapped inside the page."}]}
+{"t":"p","id":"opening.2","v":[{"t":"text","v":"For centuries, a document was something humans could read, copy, print, scan, photograph, upload, and share. But the document itself remained fragile. It depended on paper, servers, domains, platforms, institutions, file hosts, cloud accounts, and trust."}]}
+{"t":"p","id":"opening.3","v":[{"t":"text","v":"A PDF can show a whitepaper, but it cannot prove its own permanent availability."}]}
+{"t":"p","id":"opening.4","v":[{"t":"text","v":"A screenshot can preserve the appearance of words, but not their structure."}]}
+{"t":"p","id":"opening.5","v":[{"t":"text","v":"A website can publish a record, but not guarantee its survival."}]}
+{"t":"p","id":"opening.6","v":[{"t":"text","v":"A blockchain can timestamp a hash, but not reconstruct the document."}]}
+{"t":"p","id":"opening.7","v":[{"t":"text","v":"An NFT can point to a file, but often does not preserve the file itself."}]}
+{"t":"p","id":"opening.8","v":[{"t":"text","v":"A storage node can censor a file if it knows what it is hosting."}]}
+{"t":"p","id":"opening.9","v":[{"t":"text","v":"Scroll begins from a different premise: a document should be a verifiable object."}]}
+{"t":"p","id":"opening.10","v":[{"t":"text","v":"A Scroll is human-readable like a document, machine-readable like structured data, cryptographically verifiable like a signed proof, transferable like property, preservable like a decentralized archive object, and reconstructable from encrypted fragments."}]}
+{"t":"p","id":"opening.11","v":[{"t":"text","v":"The goal is not merely to publish."}]}
+{"t":"p","id":"opening.12","v":[{"t":"text","v":"The goal is to let anyone publish a record in a form that can outlive websites, domains, servers, platforms, and censorship."}]}
+{"t":"quote","id":"quote.opening.1","v":"Bitcoin made value hard to rewrite. Scroll makes records hard to erase."}
+{"t":"h1","id":"h1.prior-work","v":"2. Prior Work"}
+{"t":"p","id":"prior.1","v":[{"t":"text","v":"Scroll is new, but it stands on several important ideas."}]}
+{"t":"p","id":"prior.bitcoin","v":[{"t":"text","v":"Bitcoin introduced a peer-to-peer timestamp chain for electronic cash using signatures, hashes, proof-of-work, and a public chain of history without a central trusted party. Scroll does not attempt to replace Bitcoin as money. It uses Bitcoin as an external timestamp witness for Scroll genesis and later archive checkpoints."}]}
+{"t":"p","id":"prior.ipfs","v":[{"t":"text","v":"IPFS popularized content addressing, where data is identified by a content identifier derived from what the data is, not where it is hosted. Scroll uses the same broad insight, but applies it to signed, ownable, human-readable, reconstructable document packages."}]}
+{"t":"p","id":"prior.filecoin","v":[{"t":"text","v":"Filecoin introduced storage-provider incentives and proof systems such as Proof-of-Replication and Proof-of-Spacetime, which validate that storage providers store data over time. Scroll borrows the idea that storage must be proven, but narrows the mission to blind preservation of verifiable human records."}]}
+{"t":"p","id":"prior.bittorrent","v":[{"t":"text","v":"BitTorrent v2 uses Merkle trees for file-piece verification. Scroll also uses chunk and Merkle verification, but adds structured documents, authorship, ownership, sealed storage, archive-chain state, reward scoring, and reconstructability tracking."}]}
+{"t":"p","id":"prior.arweave","v":[{"t":"text","v":"Arweave is built around permanent decentralized data storage incentives. Scroll differs by focusing specifically on structured, signed, ownable, optionally sealed documents rather than general permanent web storage."}]}
+{"t":"p","id":"prior.tor","v":[{"t":"text","v":"Tor v3 onion addresses are self-authenticating because the address encodes cryptographic identity material, checksum, and version information. Scroll’s sealed addressing model borrows this principle: an address should help authenticate the object or identity it resolves to."}]}
+{"t":"p","id":"prior.ens","v":[{"t":"text","v":"ENS provides human-readable decentralized name resolution through resolvers that map names to resources. Scroll needs its own name system so ordinary users can open records like scroll://solomon.scroll/whitepaper instead of raw hashes."}]}
+{"t":"p","id":"prior.celestia","v":[{"t":"text","v":"Celestia separates consensus from data availability and uses data availability sampling so light nodes can verify availability without downloading everything. Scroll should adopt the same architectural lesson: consensus blocks should remain small, while archive data and proof bundles live outside the permanent chain."}]}
+{"t":"quote","id":"quote.prior.1","v":"Scroll combines these ideas into a document-native permanence protocol."}
+{"t":"h1","id":"h1.problem","v":"3. The Problem"}
+{"t":"p","id":"problem.1","v":[{"t":"text","v":"Human records are fragile."}]}
+{"t":"p","id":"problem.2","v":[{"t":"text","v":"A modern document normally lives as one of these:"}]}
+{"t":"list","id":"problem.models","v":["PDF on a website","Google Doc behind an account","Word file in a folder","Article on a platform","Image scan in cloud storage","NFT metadata pointer","File shared through a temporary link"],"style":"unordered"}
+{"t":"p","id":"problem.3","v":[{"t":"text","v":"Each model fails differently."}]}
+{"t":"list","id":"problem.failures","v":["A PDF is readable, but not naturally structured.","A website is easy to access, but depends on a domain and server.","A cloud document is convenient, but controlled by an account provider.","A screenshot preserves appearance, but loses meaning.","A blockchain can timestamp a hash, but cannot reconstruct missing bytes.","An NFT can prove token ownership, but often only points to a file.","A file-sharing swarm can die when seeders leave.","A storage node can selectively censor what it understands."],"style":"unordered"}
+{"t":"p","id":"problem.4","v":[{"t":"text","v":"The missing primitive is a record that can answer all of these questions:"}]}
+{"t":"list","id":"problem.questions","v":["What exactly was the original?","Who signed it?","Who owns it now?","Who else co-signed it?","Can ownership be split?","Has one byte changed?","Can the original still be reconstructed?","Who is preserving it?","Can the network prove it served it?","Can ordinary humans open it by name?","Can machines parse it directly?","Can history recognize it if it disappears and later returns?"],"style":"unordered"}
+{"t":"p","id":"problem.5","v":[{"t":"text","v":"Scroll is designed around those questions."}]}
+{"t":"h1","id":"h1.core-thesis","v":"4. Core Thesis"}
+{"t":"p","id":"thesis.1","v":[{"t":"text","v":"A Scroll is a document designed to remain reconstructable."}]}
+{"t":"p","id":"thesis.2","v":[{"t":"text","v":"The central test is: can the network reconstruct the exact original package hash?"}]}
+{"t":"p","id":"thesis.3","v":[{"t":"text","v":"If yes, the Scroll is alive."}]}
+{"t":"p","id":"thesis.4","v":[{"t":"text","v":"If no, but the chain still remembers the hash, the Scroll is lost but remembered."}]}
+{"t":"p","id":"thesis.5","v":[{"t":"text","v":"If later a node returns with matching bytes, the Scroll can be resurrected."}]}
+{"t":"quote","id":"quote.thesis.1","v":"The bytes preserve the document. The hash preserves the identity of the document. The network preserves the ability to bring it back."}
+{"t":"quote","id":"quote.thesis.2","v":"A Scroll is not online because a server hosts it. A Scroll is alive because the network can still reconstruct it."}
+{"t":"h1","id":"h1.design-principles","v":"5. Design Principles"}
+{"t":"h2","id":"h2.principle.structure","v":"5.1 Structure Is the Source of Truth"}
+{"t":"p","id":"principle.structure.1","v":[{"t":"text","v":"A Scroll is not a picture of words. It is structured meaning."}]}
+{"t":"p","id":"principle.structure.2","v":[{"t":"text","v":"The document is composed of canonical blocks:"}]}
+{"t":"code","id":"code.principle.blocks","v":"{\"t\":\"title\",\"id\":\"title\",\"v\":\"Scroll\"}\n{\"t\":\"h1\",\"id\":\"section.1\",\"v\":\"Introduction\"}\n{\"t\":\"p\",\"id\":\"p.1\",\"v\":[{\"t\":\"text\",\"v\":\"A document should survive by proof.\"}]}\n{\"t\":\"math\",\"id\":\"eq.1\",\"v\":\"R_i = E \\\\cdot \\\\frac{U_i}{\\\\sum_{j=1}^{N} U_j}\"}","lang":"jsonl"}
+{"t":"p","id":"principle.structure.3","v":[{"t":"text","v":"A human sees a finished document. A machine sees deterministic semantic records."}]}
+{"t":"h2","id":"h2.principle.portable","v":"5.2 The File Is Portable"}
+{"t":"p","id":"principle.portable.1","v":[{"t":"text","v":"A "},{"t":"code_inline","v":".scroll"},{"t":"text","v":" file can be copied, shared, downloaded, opened offline, stored on USB, archived on disk, or reconstructed from the network."}]}
+{"t":"h2","id":"h2.principle.local-verification","v":"5.3 Verification Is Local"}
+{"t":"p","id":"principle.local.1","v":[{"t":"text","v":"Anyone should be able to verify a Scroll without asking a central server."}]}
+{"t":"h2","id":"h2.principle.names","v":"5.4 Names Are Memorable; Hashes Are Authoritative"}
+{"t":"p","id":"principle.names.1","v":[{"t":"text","v":"Names help humans. Hashes prove truth."}]}
+{"t":"code","id":"code.names.truth","v":"solomon.scroll/whitepaper = human pointer\nscrl:875c1d87... = permanent identity\npackage hash = exact original","lang":"text"}
+{"t":"h2","id":"h2.principle.blind","v":"5.5 Nodes Should Not Know What They Store"}
+{"t":"p","id":"principle.blind.1","v":[{"t":"text","v":"Nodes host encrypted blobs, not readable documents."}]}
+{"t":"p","id":"principle.blind.2","v":[{"t":"text","v":"This prevents selective censorship."}]}
+{"t":"h2","id":"h2.principle.no-mining-publishing","v":"5.6 Publishing Is Not Mining"}
+{"t":"p","id":"principle.no-mining.1","v":[{"t":"text","v":"Creating documents should not automatically earn rewards. That creates spam."}]}
+{"t":"p","id":"principle.no-mining.2","v":[{"t":"text","v":"Rewards belong to useful preservation."}]}
+{"t":"h2","id":"h2.principle.roles","v":"5.7 Authorship, Ownership, Access, and Hosting Are Separate"}
+{"t":"code","id":"code.roles","v":"Author = who created or signed the record\nOwner = who controls title/state\nFractional owner = who owns a share of title/economics/governance\nHolder = who can access/decrypt\nHost = who blindly preserves encrypted bytes","lang":"text"}
+{"t":"h2","id":"h2.principle.chain-nodes","v":"5.8 The Chain Remembers; Nodes Preserve"}
+{"t":"p","id":"principle.chain.1","v":[{"t":"text","v":"The Archive Chain records existence, ownership, names, proofs, and rewards."}]}
+{"t":"p","id":"principle.chain.2","v":[{"t":"text","v":"Nodes preserve the encrypted data."}]}
+{"t":"h2","id":"h2.principle.bitcoin","v":"5.9 Bitcoin Is a Clock, Not a Database"}
+{"t":"p","id":"principle.bitcoin.1","v":[{"t":"text","v":"Bitcoin is used to anchor Scroll genesis and epoch roots. Bitcoin does not store the documents."}]}
+{"t":"h1","id":"h1.definitions","v":"6. Definitions"}
+{"t":"table","id":"table.definitions","v":[["Scroll","A .scroll file; the canonical document package."],["Inner Scroll","The readable and verifiable document before network sealing."],["Sealed Scroll","An encrypted archive form of a Scroll."],["Scroll ID","A compact identifier derived from the document or package hash."],["Sealed ID","An opaque identifier derived from the encrypted outer package or ciphertext root."],["Author","The cryptographic identity that originally signs the Scroll."],["Co-Author","A second or additional author cryptographically associated with the same Scroll."],["Signer","A party whose signature approves this exact version."],["Owner","The current controller of the Scroll record."],["Fractional Owner","A holder of shares in the Scroll’s ownership/title layer."],["Holder","A party with access rights or decryption capability."],["Host","A node that stores encrypted Scroll data."],["Archive Node","A node that runs the archive chain and hosts encrypted data."],["Reconstructability","The ability to recover the exact original Scroll package from available full replicas or verified fragments."]],"columns":["Term","Meaning"]}
+{"t":"h1","id":"h1.scroll-file","v":"7. The .scroll File"}
+{"t":"p","id":"scroll-file.1","v":[{"t":"text","v":"A Scroll is a structured package."}]}
+{"t":"code","id":"code.scroll-package","v":"whitepaper.scroll\n├── content.smd\n├── content.jsonl\n├── manifest.json\n├── proof.json\n├── signature.json\n├── style.css\n├── assets/\n├── archive.json\n├── anchors.json\n└── ownership.json","lang":"text"}
+{"t":"p","id":"scroll-file.2","v":[{"t":"text","v":"The "},{"t":"code_inline","v":".scroll"},{"t":"text","v":" file is the record."}]}
+{"t":"p","id":"scroll-file.3","v":[{"t":"text","v":"The Archive Chain is the memory around the record."}]}
+{"t":"p","id":"scroll-file.4","v":[{"t":"text","v":"The network preserves the encrypted form of the record."}]}
+{"t":"h2","id":"h2.content-smd","v":"7.1 content.smd"}
+{"t":"p","id":"content-smd.1","v":[{"t":"code_inline","v":"content.smd"},{"t":"text","v":" is the human-editable Scroll Markdown source."}]}
+{"t":"p","id":"content-smd.2","v":[{"t":"text","v":"It supports headings, paragraphs, inline math, display math, code, images, tables, citations, and custom Scroll blocks."}]}
+{"t":"code","id":"code.content-smd-example","v":"# Scroll: A Permanent Reconstruction Network for Verifiable Human Records\n\nEach node receives a reward based on useful preservation work.\n\n$$\nR_i = E \\cdot \\frac{U_i}{\\sum_{j=1}^{N} U_j}\n$$\n\nWhere \\(R_i\\) is the reward for node \\(i\\), \\(E\\) is the epoch reward pool, and \\(U_i\\) is the usefulness score of node \\(i\\).","lang":"markdown"}
+{"t":"p","id":"content-smd.3","v":[{"t":"text","v":"This keeps writing easy for humans."}]}
+{"t":"h2","id":"h2.content-jsonl","v":"7.2 content.jsonl"}
+{"t":"p","id":"content-jsonl.1","v":[{"t":"code_inline","v":"content.jsonl"},{"t":"text","v":" is the canonical machine-readable block stream generated from "},{"t":"code_inline","v":"content.smd"},{"t":"text","v":"."}]}
+{"t":"code","id":"code.content-jsonl-example","v":"{\"t\":\"h1\",\"id\":\"h1.title\",\"v\":\"Scroll: A Permanent Reconstruction Network for Verifiable Human Records\"}\n{\"t\":\"p\",\"id\":\"p.1\",\"v\":[{\"t\":\"text\",\"v\":\"Each node receives a reward based on useful preservation work.\"}]}\n{\"t\":\"math\",\"id\":\"eq.node-reward\",\"v\":\"R_i = E \\\\cdot \\\\frac{U_i}{\\\\sum_{j=1}^{N} U_j}\"}\n{\"t\":\"p\",\"id\":\"p.2\",\"v\":[{\"t\":\"text\",\"v\":\"Where \"},{\"t\":\"math_inline\",\"v\":\"R_i\"},{\"t\":\"text\",\"v\":\" is the reward for node \"},{\"t\":\"math_inline\",\"v\":\"i\"},{\"t\":\"text\",\"v\":\".\"}]}","lang":"jsonl"}
+{"t":"p","id":"content-jsonl.2","v":[{"t":"text","v":"This format allows text and math to live together in one ordered document."}]}
+{"t":"h3","id":"h3.mixed-spans","v":"7.2.1 Paragraph with Mixed Spans"}
+{"t":"code","id":"code.mixed-span-example","v":"{\n  \"t\": \"p\",\n  \"id\": \"p.reward-explanation\",\n  \"v\": [\n    {\"t\": \"text\", \"v\": \"Each node \"},\n    {\"t\": \"math_inline\", \"v\": \"i\"},\n    {\"t\": \"text\", \"v\": \" receives reward \"},\n    {\"t\": \"math_inline\", \"v\": \"R_i\"},\n    {\"t\": \"text\", \"v\": \" based on useful preservation work.\"}\n  ]\n}","lang":"json"}
+{"t":"h3","id":"h3.display-equation-block","v":"7.2.2 Display Equation Block"}
+{"t":"code","id":"code.display-equation-block","v":"{\n  \"t\": \"math\",\n  \"id\": \"eq.reward\",\n  \"v\": \"R_i = E \\\\cdot \\\\frac{U_i}{\\\\sum_{j=1}^{N} U_j}\"\n}","lang":"json"}
+{"t":"p","id":"content-jsonl.3","v":[{"t":"text","v":"Scroll should store math as math, not as an image."}]}
+{"t":"p","id":"content-jsonl.4","v":[{"t":"text","v":"That makes equations copyable, searchable, renderable, AI-readable, hashable, and verifiable."}]}
+{"t":"h1","id":"h1.structured-data-revolution","v":"8. Structured Data as Revolution"}
+{"t":"p","id":"structured.1","v":[{"t":"text","v":"This is one of the main breakthroughs."}]}
+{"t":"p","id":"structured.2","v":[{"t":"text","v":"PDFs store pages."}]}
+{"t":"p","id":"structured.3","v":[{"t":"text","v":"Images store pixels."}]}
+{"t":"p","id":"structured.4","v":[{"t":"text","v":"Web pages store messy markup."}]}
+{"t":"p","id":"structured.5","v":[{"t":"text","v":"Scroll stores meaning."}]}
+{"t":"p","id":"structured.6","v":[{"t":"text","v":"A Scroll does not force machines to guess whether something is a title, citation, image caption, table, quote, inline math, display equation, or paragraph."}]}
+{"t":"p","id":"structured.7","v":[{"t":"text","v":"The Scroll tells them."}]}
+{"t":"p","id":"structured.8","v":[{"t":"text","v":"This makes Scroll an AI-native document format."}]}
+{"t":"p","id":"structured.9","v":[{"t":"text","v":"A Scroll can be rendered, searched, quoted, translated, compared, verified, versioned, licensed, owned, transferred, fractionalized, indexed, embedded, cited, and reconstructed without losing its original structure."}]}
+{"t":"quote","id":"quote.structured.1","v":"The document is not trapped inside visual layout. The document is the data."}
+{"t":"h1","id":"h1.assets","v":"9. Assets"}
+{"t":"p","id":"assets.1","v":[{"t":"text","v":"Scroll can contain photos and other media."}]}
+{"t":"code","id":"code.assets-tree","v":"assets/\n├── photo-1.jpg\n├── diagram-1.svg\n├── signed-scan.png\n├── recording.mp3\n├── video.mp4\n└── appendix.pdf","lang":"text"}
+{"t":"p","id":"assets.2","v":[{"t":"text","v":"An image can be referenced from "},{"t":"code_inline","v":"content.jsonl"},{"t":"text","v":"."}]}
+{"t":"code","id":"code.image-block","v":"{\"t\":\"image\",\"id\":\"img1\",\"src\":\"assets/photo-1.jpg\",\"caption\":\"Original field photo\",\"alt\":\"Site photo\"}","lang":"json"}
+{"t":"p","id":"assets.3","v":[{"t":"text","v":"The asset is hashed in "},{"t":"code_inline","v":"manifest.json"},{"t":"text","v":"."}]}
+{"t":"p","id":"assets.4","v":[{"t":"text","v":"If someone changes the image, verification fails."}]}
+{"t":"quote","id":"quote.assets.1","v":"Words should be structured. Images should be verified assets. Both can live inside one Scroll."}
+{"t":"p","id":"assets.5","v":[{"t":"text","v":"A historical document can therefore contain both a structured transcription and an original scanned image, with proof tying both together."}]}
+{"t":"h1","id":"h1.manifest","v":"10. Manifest"}
+{"t":"p","id":"manifest.1","v":[{"t":"text","v":"The manifest records the package contents and hashes."}]}
+{"t":"code","id":"code.manifest-example","v":"{\n  \"type\": \"scroll_manifest\",\n  \"version\": 1,\n  \"spec\": \"scroll-spec-v0.1\",\n  \"scroll_id\": \"scrl:875c1d87d636c3c0dfc69ac2\",\n  \"document_hash\": \"875c1d87...\",\n  \"package_hash\": \"e4c2f1...\",\n  \"files\": {\n    \"content.smd\": {\"sha256\": \"aaa...\", \"bytes\": 50211},\n    \"content.jsonl\": {\"sha256\": \"abc...\", \"bytes\": 42112},\n    \"proof.json\": {\"sha256\": \"def...\", \"bytes\": 9200},\n    \"signature.json\": {\"sha256\": \"ghi...\", \"bytes\": 1100},\n    \"assets/photo-1.jpg\": {\"sha256\": \"jkl...\", \"bytes\": 482193, \"mime\": \"image/jpeg\"}\n  }\n}","lang":"json"}
+{"t":"h1","id":"h1.proof-model","v":"11. Proof Model"}
+{"t":"p","id":"proof.1","v":[{"t":"text","v":"The proof locks the document structure."}]}
+{"t":"p","id":"proof.2","v":[{"t":"text","v":"For each block:"}]}
+{"t":"math","id":"eq.block-hash","v":"h_i = H(\\operatorname{canonical}(B_i))"}
+{"t":"p","id":"proof.3","v":[{"t":"text","v":"where "},{"t":"math_inline","v":"B_i"},{"t":"text","v":" is block "},{"t":"math_inline","v":"i"},{"t":"text","v":", "},{"t":"math_inline","v":"h_i"},{"t":"text","v":" is the hash of block "},{"t":"math_inline","v":"i"},{"t":"text","v":", and "},{"t":"math_inline","v":"H"},{"t":"text","v":" is the protocol-approved hash function."}]}
+{"t":"p","id":"proof.4","v":[{"t":"text","v":"The document hash:"}]}
+{"t":"math","id":"eq.document-hash","v":"D = H(\\operatorname{canonical}(B_0) \\parallel \\operatorname{canonical}(B_1) \\parallel \\cdots \\parallel \\operatorname{canonical}(B_n))"}
+{"t":"p","id":"proof.5","v":[{"t":"text","v":"The Merkle root:"}]}
+{"t":"math","id":"eq.merkle-root","v":"M = \\operatorname{MerkleRoot}(h_0, h_1, \\ldots, h_n)"}
+{"t":"p","id":"proof.6","v":[{"t":"text","v":"The Scroll ID may be derived from the document hash:"}]}
+{"t":"math","id":"eq.scroll-id","v":"\\operatorname{scroll\\_id} = \\text{\\\"scrl:\\\"} \\parallel \\operatorname{prefix}_{24}(D)"}
+{"t":"p","id":"proof.7","v":[{"t":"text","v":"Example "},{"t":"code_inline","v":"proof.json"},{"t":"text","v":"."}]}
+{"t":"code","id":"code.proof-json","v":"{\n  \"type\": \"scroll_proof\",\n  \"version\": 1,\n  \"created_at\": \"2026-05-04T01:59:42Z\",\n  \"hash_algorithm\": \"sha256\",\n  \"scroll_id\": \"scrl:875c1d87d636c3c0dfc69ac2\",\n  \"document_hash\": \"875c1d87...\",\n  \"merkle_root\": \"b30a7736...\",\n  \"block_count\": 6,\n  \"blocks\": [{\"index\": 0, \"id\": \"title\", \"type\": \"title\", \"hash\": \"...\"}]\n}","lang":"json"}
+{"t":"h1","id":"h1.signature-model","v":"12. Signature Model"}
+{"t":"p","id":"signature.1","v":[{"t":"text","v":"The author signs the proof."}]}
+{"t":"p","id":"signature.2","v":[{"t":"text","v":"Let:"}]}
+{"t":"math","id":"eq.proof-canonical","v":"P = \\operatorname{canonical}(\\text{proof.json})"}
+{"t":"math","id":"eq.proof-hash","v":"p = H(P)"}
+{"t":"p","id":"signature.3","v":[{"t":"text","v":"The author signs:"}]}
+{"t":"math","id":"eq.author-signature","v":"\\sigma = \\operatorname{Sign}_{sk_A}(P)"}
+{"t":"p","id":"signature.4","v":[{"t":"text","v":"Verification:"}]}
+{"t":"math","id":"eq.verify-signature","v":"\\operatorname{Verify}_{pk_A}(P, \\sigma) = \\operatorname{true}"}
+{"t":"p","id":"signature.5","v":[{"t":"text","v":"The author ID is derived from the public key:"}]}
+{"t":"math","id":"eq.author-id","v":"\\operatorname{author\\_id} = \\text{\\\"scrollpub:\\\"} \\parallel \\operatorname{Encode}(H(pk_A))"}
+{"t":"p","id":"signature.6","v":[{"t":"text","v":"Example:"}]}
+{"t":"code","id":"code.signature-json","v":"{\n  \"type\": \"scroll_signature\",\n  \"algorithm\": \"ed25519\",\n  \"author_name\": \"Solomon\",\n  \"author_id\": \"scrollpub:3NiwYYAUpms4e8-jsUVGwqof\",\n  \"public_key_b64\": \"...\",\n  \"proof_hash\": \"...\",\n  \"signature_b64\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"signature.7","v":[{"t":"text","v":"The author signature is permanent."}]}
+{"t":"h1","id":"h1.multiple-authors","v":"13. Multiple Authors and Signature Policies"}
+{"t":"p","id":"multi-author.1","v":[{"t":"text","v":"A Scroll can have one author, multiple authors, organizational authorship, witnesses, editors, reviewers, publishers, and signers."}]}
+{"t":"p","id":"multi-author.2","v":[{"t":"text","v":"The authorship model supports primary authors, co-authors, contributors, editors, technical reviewers, witnesses, publishers, organization authors, and current owners."}]}
+{"t":"p","id":"multi-author.3","v":[{"t":"text","v":"Example:"}]}
+{"t":"code","id":"code.authors-example","v":"{\n  \"t\": \"authors\",\n  \"id\": \"authors\",\n  \"v\": [\n    {\"role\": \"primary_author\", \"name\": \"Solomon\", \"author_id\": \"scrollpub:abc...\"},\n    {\"role\": \"co_author\", \"name\": \"Zakk\", \"author_id\": \"scrollpub:def...\"}\n  ]\n}","lang":"json"}
+{"t":"p","id":"multi-author.4","v":[{"t":"text","v":"A signature set may contain multiple signatures."}]}
+{"t":"code","id":"code.signature-set","v":"{\n  \"type\": \"scroll_signature_set\",\n  \"scroll_id\": \"scrl:875c...\",\n  \"document_hash\": \"...\",\n  \"merkle_root\": \"...\",\n  \"signature_policy\": {\"type\": \"threshold\", \"required\": 2, \"total\": 3},\n  \"signatures\": [\n    {\"signer_role\": \"primary_author\", \"author_id\": \"scrollpub:abc...\", \"signature\": \"...\"},\n    {\"signer_role\": \"co_author\", \"author_id\": \"scrollpub:def...\", \"signature\": \"...\"}\n  ]\n}","lang":"json"}
+{"t":"p","id":"multi-author.5","v":[{"t":"text","v":"If a Scroll has "},{"t":"math_inline","v":"n"},{"t":"text","v":" authorized signers and requires "},{"t":"math_inline","v":"m"},{"t":"text","v":" signatures, validity requires:"}]}
+{"t":"math","id":"eq.threshold-validity","v":"\\sum_{i=1}^{n} v_i \\ge m"}
+{"t":"p","id":"multi-author.6","v":[{"t":"text","v":"where:"}]}
+{"t":"math","id":"eq.signature-indicator","v":"v_i = \\begin{cases}1, & \\text{if signer } i \\text{ provided a valid signature} \\\\ 0, & \\text{otherwise} \\end{cases}"}
+{"t":"p","id":"multi-author.7","v":[{"t":"text","v":"Supported signature policies include 1-of-1 single author, n-of-n all authors required, m-of-n threshold authorship, weighted authorship, organization author, witness signatures, and publisher signatures."}]}
+{"t":"quote","id":"quote.multi-author.1","v":"A Scroll may be written by one hand, signed by many, owned by another, preserved by strangers, and still remain one verifiable original."}
+{"t":"h1","id":"h1.canonicalization","v":"14. Canonicalization"}
+{"t":"p","id":"canonical.1","v":[{"t":"text","v":"Hashing only works if every implementation hashes the same bytes."}]}
+{"t":"p","id":"canonical.2","v":[{"t":"text","v":"Scroll requires deterministic canonicalization."}]}
+{"t":"list","id":"canonical.list.1","v":["UTF-8 only","LF line endings","Canonical JSON field ordering","No insignificant whitespace in signed payloads","Stable asset paths","Explicit MIME types","Explicit compression algorithms","Explicit encryption algorithms","Explicit KDF settings","Deterministic manifest ordering"],"style":"unordered"}
+{"t":"p","id":"canonical.3","v":[{"t":"text","v":"For JSON:"}]}
+{"t":"math","id":"eq.canonical-json","v":"\\operatorname{canonical}(x) = \\operatorname{JSON}(x, \\operatorname{sort\\_keys}=\\operatorname{true}, \\operatorname{separators}=(\\text{\\\",\\\"},\\text{\\\":\\\"}))"}
+{"t":"p","id":"canonical.4","v":[{"t":"text","v":"Without canonicalization, two clients may produce different hashes for the same logical document."}]}
+{"t":"p","id":"canonical.5","v":[{"t":"text","v":"A permanent record protocol cannot tolerate ambiguity."}]}
+{"t":"h1","id":"h1.efficiency","v":"15. Efficiency"}
+{"t":"p","id":"efficiency.1","v":[{"t":"text","v":"Scroll can be much smaller than PDFs for text-heavy records."}]}
+{"t":"p","id":"efficiency.2","v":[{"t":"text","v":"A PDF often stores page layout, font instructions, embedded fonts, positioning, rendering data, margins, image previews, metadata, and sometimes duplicated layout objects."}]}
+{"t":"p","id":"efficiency.3","v":[{"t":"text","v":"A Scroll stores title, author, headings, paragraphs, citations, math, tables, assets only when needed, proof, signature, and manifest."}]}
+{"t":"quote","id":"quote.efficiency.1","v":"PDF stores how a document looks. Scroll stores what a document is."}
+{"t":"p","id":"efficiency.4","v":[{"t":"text","v":"A text-heavy Scroll should compress extremely well."}]}
+{"t":"p","id":"efficiency.5","v":[{"t":"text","v":"Correct pipeline:"}]}
+{"t":"code","id":"code.efficiency-pipeline","v":"structured content\n→ canonical JSONL\n→ compress\n→ pad if private\n→ encrypt\n→ shard\n→ distribute","lang":"text"}
+{"t":"p","id":"efficiency.6","v":[{"t":"text","v":"Compression happens before encryption because ciphertext does not compress well."}]}
+{"t":"p","id":"efficiency.7","v":[{"t":"text","v":"For words, Scroll is efficient."}]}
+{"t":"p","id":"efficiency.8","v":[{"t":"text","v":"For photos, the image assets dominate file size."}]}
+{"t":"p","id":"efficiency.9","v":[{"t":"text","v":"For mixed documents, Scroll is still efficient because only visual evidence is heavy while text remains structured."}]}
+{"t":"p","id":"efficiency.10","v":[{"t":"text","v":"The key efficiency metric is:"}]}
+{"t":"math","id":"eq.meaning-bytes","v":"\\frac{\\text{Meaning Preserved}}{\\text{Bytes Stored}}"}
+{"t":"p","id":"efficiency.11","v":[{"t":"text","v":"For structured text-heavy records, Scroll can be dramatically more efficient than screenshots, scans, or layout-heavy PDFs."}]}
+{"t":"h1","id":"h1.modes","v":"16. Public, Sealed, and Timelocked Scrolls"}
+{"t":"h2","id":"h2.public-scroll","v":"16.1 Public Scroll"}
+{"t":"p","id":"modes.public.1","v":[{"t":"text","v":"A public Scroll is readable by everyone."}]}
+{"t":"p","id":"modes.public.2","v":[{"t":"text","v":"It is useful for whitepapers, books, laws, public records, research, scripture, manifestos, and public domain archives."}]}
+{"t":"h2","id":"h2.sealed-scroll","v":"16.2 Sealed Scroll"}
+{"t":"p","id":"modes.sealed.1","v":[{"t":"text","v":"A sealed Scroll is hosted by everyone, but readable only with password or key."}]}
+{"t":"code","id":"code.sealed-flow","v":"inner .scroll\n→ compress\n→ pad\n→ encrypt\n→ shard\n→ hash encrypted shards\n→ distribute","lang":"text"}
+{"t":"p","id":"modes.sealed.2","v":[{"t":"text","v":"Nodes see ciphertext only."}]}
+{"t":"h2","id":"h2.timelocked-scroll","v":"16.3 Timelocked Scroll"}
+{"t":"p","id":"modes.timelocked.1","v":[{"t":"text","v":"A timelocked Scroll is hosted now and revealed later."}]}
+{"t":"p","id":"modes.timelocked.2","v":[{"t":"text","v":"It is useful for sealed bids, research priority claims, dead-man releases, embargoed papers, and private historical archives."}]}
+{"t":"quote","id":"quote.timelocked.1","v":"A timelocked Scroll proves that this encrypted record existed before the key was revealed."}
+{"t":"h1","id":"h1.blind-storage","v":"17. Blind Storage"}
+{"t":"p","id":"blind.1","v":[{"t":"text","v":"The storage layer is blind by default."}]}
+{"t":"p","id":"blind.2","v":[{"t":"text","v":"A node stores encrypted blobs, ciphertext hashes, outer Merkle proofs, host commitments, and retrieval receipts."}]}
+{"t":"p","id":"blind.3","v":[{"t":"text","v":"A node does not know title, body, topic, images, plaintext author, document type, or metadata."}]}
+{"t":"p","id":"blind.4","v":[{"t":"text","v":"This prevents selective censorship."}]}
+{"t":"p","id":"blind.5","v":[{"t":"text","v":"A node can refuse to run entirely, but it cannot easily remove only documents it disagrees with because it does not know what the encrypted fragments mean."}]}
+{"t":"quote","id":"quote.blind.1","v":"A node should not need to agree with a document because a node should not know what document it preserves."}
+{"t":"h1","id":"h1.outer-capsule","v":"18. Outer Sealed Capsule"}
+{"t":"p","id":"capsule.1","v":[{"t":"text","v":"A sealed object contains capsule.json, encrypted_payload.bin, outer_manifest.json, outer_proof.json, and archive.json."}]}
+{"t":"p","id":"capsule.2","v":[{"t":"text","v":"The encrypted payload is the inner .scroll."}]}
+{"t":"p","id":"capsule.3","v":[{"t":"text","v":"Let:"}]}
+{"t":"math","id":"eq.inner-package","v":"S = \\text{inner Scroll package bytes}"}
+{"t":"p","id":"capsule.4","v":[{"t":"text","v":"Compression:"}]}
+{"t":"math","id":"eq.compress","v":"C = \\operatorname{Compress}(S)"}
+{"t":"p","id":"capsule.5","v":[{"t":"text","v":"Padding:"}]}
+{"t":"math","id":"eq.padding","v":"P = \\operatorname{Pad}(C, \\text{bucket})"}
+{"t":"p","id":"capsule.6","v":[{"t":"text","v":"Encryption:"}]}
+{"t":"math","id":"eq.encryption","v":"E = \\operatorname{Encrypt}_{k}(P)"}
+{"t":"p","id":"capsule.7","v":[{"t":"text","v":"Sharding:"}]}
+{"t":"math","id":"eq.sharding","v":"E \\rightarrow e_0,e_1,\\ldots,e_m"}
+{"t":"p","id":"capsule.8","v":[{"t":"text","v":"Encrypted shard hashes:"}]}
+{"t":"math","id":"eq.shard-hash","v":"c_i = H(e_i)"}
+{"t":"p","id":"capsule.9","v":[{"t":"text","v":"Ciphertext root:"}]}
+{"t":"math","id":"eq.ciphertext-root","v":"C_R = \\operatorname{MerkleRoot}(c_0,c_1,\\ldots,c_m)"}
+{"t":"p","id":"capsule.10","v":[{"t":"text","v":"The chain stores "},{"t":"math_inline","v":"C_R"},{"t":"text","v":", not plaintext."}]}
+{"t":"h1","id":"h1.reconstructability","v":"19. Reconstructability"}
+{"t":"p","id":"reconstruct.1","v":[{"t":"text","v":"A Scroll remains available if the network can reconstruct the exact original package."}]}
+{"t":"p","id":"reconstruct.2","v":[{"t":"text","v":"There are two paths: the full replica path and the shard reconstruction path."}]}
+{"t":"h2","id":"h2.full-replica-path","v":"19.1 Full Replica Path"}
+{"t":"p","id":"reconstruct.full.1","v":[{"t":"text","v":"A node has the complete sealed package or complete "},{"t":"code_inline","v":".scroll"},{"t":"text","v":"."}]}
+{"t":"p","id":"reconstruct.full.2","v":[{"t":"text","v":"The reader downloads it."}]}
+{"t":"p","id":"reconstruct.full.3","v":[{"t":"text","v":"Verification:"}]}
+{"t":"math","id":"eq.verify-full-package","v":"H(\\text{package}) = \\text{package\\_hash}"}
+{"t":"p","id":"reconstruct.full.4","v":[{"t":"text","v":"If true, the full package is valid."}]}
+{"t":"h2","id":"h2.shard-reconstruction-path","v":"19.2 Shard Reconstruction Path"}
+{"t":"p","id":"reconstruct.shard.1","v":[{"t":"text","v":"The reader obtains enough shards:"}]}
+{"t":"math","id":"eq.shard-set","v":"\\{e_{i_1},e_{i_2},\\ldots,e_{i_k}\\}"}
+{"t":"p","id":"reconstruct.shard.2","v":[{"t":"text","v":"If enough shards are present, the encrypted payload is reconstructed:"}]}
+{"t":"math","id":"eq.reconstruct-payload","v":"\\hat{E} = \\operatorname{Reconstruct}(e_{i_1},e_{i_2},\\ldots,e_{i_k})"}
+{"t":"p","id":"reconstruct.shard.3","v":[{"t":"text","v":"Then:"}]}
+{"t":"math","id":"eq.verify-cipher-package","v":"H(\\hat{E}) = \\text{ciphertext\\_package\\_hash}"}
+{"t":"p","id":"reconstruct.shard.4","v":[{"t":"text","v":"Decrypt:"}]}
+{"t":"math","id":"eq.decrypt-payload","v":"\\hat{S} = \\operatorname{Decrypt}_{k}(\\hat{E})"}
+{"t":"p","id":"reconstruct.shard.5","v":[{"t":"text","v":"Verify inner Scroll:"}]}
+{"t":"math","id":"eq.verify-inner-scroll","v":"H(\\hat{S}) = \\text{package\\_hash}"}
+{"t":"p","id":"reconstruct.shard.6","v":[{"t":"text","v":"Then verify proof and signature."}]}
+{"t":"p","id":"reconstruct.shard.7","v":[{"t":"text","v":"If all pass, the result is VALID ORIGINAL."}]}
+{"t":"h1","id":"h1.erasure-coding","v":"20. Erasure Coding"}
+{"t":"p","id":"erasure.1","v":[{"t":"text","v":"To survive missing nodes, Scroll should use erasure coding."}]}
+{"t":"p","id":"erasure.2","v":[{"t":"text","v":"Let "},{"t":"math_inline","v":"k"},{"t":"text","v":" be required shards and "},{"t":"math_inline","v":"n"},{"t":"text","v":" be total shards."}]}
+{"t":"p","id":"erasure.3","v":[{"t":"text","v":"Any "},{"t":"math_inline","v":"k"},{"t":"text","v":" of "},{"t":"math_inline","v":"n"},{"t":"text","v":" shards can reconstruct the encrypted payload."}]}
+{"t":"p","id":"erasure.4","v":[{"t":"text","v":"Example: if "},{"t":"math_inline","v":"k=20"},{"t":"text","v":" and "},{"t":"math_inline","v":"n=40"},{"t":"text","v":", any 20 of 40 shards recover the Scroll."}]}
+{"t":"h2","id":"h2.availability-probability","v":"20.1 Availability Probability"}
+{"t":"p","id":"availability.1","v":[{"t":"text","v":"If each shard host is independently online with probability "},{"t":"math_inline","v":"p"},{"t":"text","v":", and the document requires at least "},{"t":"math_inline","v":"k"},{"t":"text","v":" available shards out of "},{"t":"math_inline","v":"n"},{"t":"text","v":", then reconstructability probability is:"}]}
+{"t":"math","id":"eq.reconstruct-probability","v":"P_{\\text{reconstruct}} = \\sum_{i=k}^{n} \\binom{n}{i} p^i(1-p)^{n-i}"}
+{"t":"p","id":"availability.2","v":[{"t":"text","v":"This is why Scroll should not rely on one host."}]}
+{"t":"p","id":"availability.3","v":[{"t":"text","v":"Many nodes can fail while enough shards remain."}]}
+{"t":"h1","id":"h1.r-score","v":"21. Reconstructability Score"}
+{"t":"p","id":"rscore.1","v":[{"t":"text","v":"Each Scroll receives an R-Score:"}]}
+{"t":"math","id":"eq.rscore-range","v":"R \\in [0,1]"}
+{"t":"p","id":"rscore.2","v":[{"t":"text","v":"A simplified model:"}]}
+{"t":"math","id":"eq.rscore","v":"R = w_fF + w_sS + w_tT + w_dD + w_aA - w_pP"}
+{"t":"p","id":"rscore.3","v":[{"t":"text","v":"Where "},{"t":"math_inline","v":"F"},{"t":"text","v":" is full replica health, "},{"t":"math_inline","v":"S"},{"t":"text","v":" is shard reconstruction probability, "},{"t":"math_inline","v":"T"},{"t":"text","v":" is recent successful retrieval and reconstruction tests, "},{"t":"math_inline","v":"D"},{"t":"text","v":" is network diversity score, "},{"t":"math_inline","v":"A"},{"t":"text","v":" is age or continuity score, and "},{"t":"math_inline","v":"P"},{"t":"text","v":" is penalty score."}]}
+{"t":"p","id":"rscore.4","v":[{"t":"text","v":"Weights satisfy:"}]}
+{"t":"math","id":"eq.rscore-weights","v":"w_f + w_s + w_t + w_d + w_a = 1"}
+{"t":"p","id":"rscore.5","v":[{"t":"text","v":"Possible statuses include Healthy, Available, Under-Replicated, At Risk, Critical, Recoverable, Unavailable, Lost but Remembered, and Recovered."}]}
+{"t":"code","id":"code.rscore-ui","v":"whitepaper.scroll\n\nR-Score: 99.997%\nFull replicas: 18\nRequired shards: 20\nAvailable shards: 67\nLast reconstruction: 4 minutes ago\nStatus: Healthy","lang":"text"}
+{"t":"p","id":"rscore.6","v":[{"t":"text","v":"A Scroll is alive while it remains reconstructable."}]}
+{"t":"h1","id":"h1.lost-but-remembered","v":"22. Lost but Remembered"}
+{"t":"p","id":"lost.1","v":[{"t":"text","v":"If no active node can serve enough data, the Scroll may be unavailable."}]}
+{"t":"p","id":"lost.2","v":[{"t":"text","v":"But if the Archive Chain still remembers the hash, it is not forgotten."}]}
+{"t":"p","id":"lost.3","v":[{"t":"text","v":"The chain still contains Scroll ID, package hash, document hash, Merkle root, author signature, sealed ciphertext root, and original publish event."}]}
+{"t":"p","id":"lost.4","v":[{"t":"text","v":"If any node later returns with matching bytes:"}]}
+{"t":"math","id":"eq.lost-candidate","v":"H(\\text{candidate}) = \\text{remembered package hash}"}
+{"t":"p","id":"lost.5","v":[{"t":"text","v":"then the network can mark VALID ORIGINAL FOUND."}]}
+{"t":"p","id":"lost.6","v":[{"t":"text","v":"The Scroll can be rehosted, reshared, rewarded, and restored."}]}
+{"t":"p","id":"lost.7","v":[{"t":"text","v":"This is the resurrection mechanism."}]}
+{"t":"quote","id":"quote.lost.1","v":"A hash cannot recreate a lost document, but it can make the network remember exactly what must be found."}
+{"t":"h1","id":"h1.archive-chain","v":"23. The Scroll Archive Chain"}
+{"t":"p","id":"chain.1","v":[{"t":"text","v":"The Archive Chain records ordered history."}]}
+{"t":"p","id":"chain.2","v":[{"t":"text","v":"It does not store documents."}]}
+{"t":"p","id":"chain.3","v":[{"t":"text","v":"It stores events and roots."}]}
+{"t":"list","id":"chain.events","v":["publish_scroll","publish_sealed_scroll","register_name","set_name_record","host_commitment","challenge","challenge_response","retrieval_receipt","reconstruction_test","ownership_genesis","ownership_transfer","fractionalize_scroll","fractional_share_transfer","escrow_opened","escrow_funded","escrow_access_delivered","escrow_completed","reward_epoch","bitcoin_anchor","protocol_upgrade"],"style":"unordered"}
+{"t":"p","id":"chain.4","v":[{"t":"text","v":"A block:"}]}
+{"t":"code","id":"code.archive-block","v":"{\n  \"type\": \"scroll_archive_block\",\n  \"height\": 1204,\n  \"previous_block_hash\": \"...\",\n  \"created_at\": \"2026-05-04T12:00:00Z\",\n  \"publish_events_root\": \"...\",\n  \"name_records_root\": \"...\",\n  \"ownership_transfers_root\": \"...\",\n  \"fractional_ownership_root\": \"...\",\n  \"host_commitments_root\": \"...\",\n  \"retrieval_receipts_root\": \"...\",\n  \"reconstruction_tests_root\": \"...\",\n  \"reward_distribution_root\": \"...\",\n  \"reconstructability_state_root\": \"...\",\n  \"producer_node\": \"scrollnode:...\",\n  \"signature\": \"...\"\n}","lang":"json"}
+{"t":"quote","id":"quote.chain.1","v":"The chain remembers. Nodes preserve. Hashes verify. The app reconstructs."}
+{"t":"h1","id":"h1.block-size","v":"24. Block Size and Future Scaling"}
+{"t":"p","id":"blocks.1","v":[{"t":"text","v":"Scroll must not repeat block-size mistakes."}]}
+{"t":"p","id":"blocks.2","v":[{"t":"text","v":"The chain must remain small enough for ordinary people to verify."}]}
+{"t":"quote","id":"quote.blocks.1","v":"Scroll blocks prove preservation. They do not contain the preserved content."}
+{"t":"list","id":"blocks.params","v":["Block interval: 10 minutes","Target block size: 512 KB","Hard max block size: 2 MB","Raw document data in blocks: invalid"],"style":"unordered"}
+{"t":"p","id":"blocks.3","v":[{"t":"text","v":"The chain stores hashes, roots, events, state commitments, reward summaries, and anchor references."}]}
+{"t":"p","id":"blocks.4","v":[{"t":"text","v":"The chain does not store full documents, photos, videos, encrypted payloads, raw shards, all receipts, or large proof bundles."}]}
+{"t":"p","id":"blocks.5","v":[{"t":"text","v":"Data is separated into three layers: consensus chain, event bundles, and archive blobs."}]}
+{"t":"list","id":"blocks.layers","v":["Consensus Chain: small permanent facts.","Event Bundles: detailed receipts and proofs, content-addressed and hosted.","Archive Blobs: encrypted Scroll packages and shards."],"style":"ordered"}
+{"t":"p","id":"blocks.6","v":[{"t":"text","v":"This allows the archive to grow without bloating the consensus chain."}]}
+{"t":"p","id":"blocks.7","v":[{"t":"text","v":"The key metric is not transactions per second. It is:"}]}
+{"t":"math","id":"eq.records-per-chain-growth","v":"\\frac{\\text{Reconstructable Records}}{\\text{MB of Chain Growth}}"}
+{"t":"p","id":"blocks.8","v":[{"t":"text","v":"Scroll succeeds if it maximizes permanent reconstructability while minimizing consensus bloat."}]}
+{"t":"h1","id":"h1.nodes","v":"25. Nodes"}
+{"t":"p","id":"nodes.1","v":[{"t":"text","v":"A Scroll node may be one of four types."}]}
+{"t":"h2","id":"h2.light-client","v":"25.1 Light Client"}
+{"t":"p","id":"nodes.light.1","v":[{"t":"text","v":"A light client can create Scrolls, open Scrolls, verify Scrolls, use names, and publish."}]}
+{"t":"p","id":"nodes.light.2","v":[{"t":"text","v":"It does not store the whole chain or archive."}]}
+{"t":"h2","id":"h2.full-node","v":"25.2 Full Node"}
+{"t":"p","id":"nodes.full.1","v":[{"t":"text","v":"A full node stores and verifies the Archive Chain."}]}
+{"t":"p","id":"nodes.full.2","v":[{"t":"text","v":"It verifies publish events, name records, ownership transfers, fractional ownership events, reward roots, and anchor records."}]}
+{"t":"h2","id":"h2.archive-node","v":"25.3 Archive Node"}
+{"t":"p","id":"nodes.archive.1","v":[{"t":"text","v":"An archive node stores encrypted blobs or shards and serves data."}]}
+{"t":"p","id":"nodes.archive.2","v":[{"t":"text","v":"It earns rewards by proving service."}]}
+{"t":"h2","id":"h2.full-archive-node","v":"25.4 Full Archive Node"}
+{"t":"p","id":"nodes.full-archive.1","v":[{"t":"text","v":"A full archive node runs the chain and stores as much archive data as possible."}]}
+{"t":"p","id":"nodes.full-archive.2","v":[{"t":"text","v":"Early archive nodes can mirror all public sealed Scrolls while the archive is small."}]}
+{"t":"p","id":"nodes.full-archive.3","v":[{"t":"text","v":"Later, archive nodes store full replicas, shards, and recovery pieces based on network need."}]}
+{"t":"h1","id":"h1.node-behavior","v":"26. Node Join and Leave Behavior"}
+{"t":"h2","id":"h2.node-joins","v":"26.1 Node Joins"}
+{"t":"list","id":"node.join.steps","v":["Connect to peers.","Download archive headers.","Verify block chain.","Verify state roots.","Learn which Scrolls exist.","Learn which blobs are under-replicated.","Download useful encrypted blobs.","Verify hashes.","Announce host commitments.","Serve challenges.","Earn after proof."],"style":"ordered"}
+{"t":"h2","id":"h2.node-leaves","v":"26.2 Node Leaves"}
+{"t":"list","id":"node.leave.steps","v":["Node misses challenges.","Commitments degrade.","Replica count drops.","R-Score drops.","Rewards rise for rare blobs.","Other nodes copy missing blobs.","R-Score recovers."],"style":"ordered"}
+{"t":"p","id":"node-behavior.1","v":[{"t":"text","v":"The document does not change."}]}
+{"t":"p","id":"node-behavior.2","v":[{"t":"text","v":"The distribution map changes."}]}
+{"t":"h1","id":"h1.proof-of-preservation","v":"27. Proof-of-Preservation"}
+{"t":"p","id":"preservation.1","v":[{"t":"text","v":"Scroll is not proof-of-work."}]}
+{"t":"p","id":"preservation.2","v":[{"t":"text","v":"Scroll is proof-of-preservation."}]}
+{"t":"p","id":"preservation.3","v":[{"t":"text","v":"A node earns by proving it stored encrypted data, stayed online, served correct bytes, helped reconstruct records, and repaired weak records."}]}
+{"t":"p","id":"preservation.4","v":[{"t":"text","v":"Challenge: serve blob "},{"t":"math_inline","v":"B"},{"t":"text","v":" within "},{"t":"math_inline","v":"\\Delta"},{"t":"text","v":" seconds."}]}
+{"t":"p","id":"preservation.5","v":[{"t":"text","v":"Let:"}]}
+{"t":"math","id":"eq.blob-bytes","v":"b = \\text{blob bytes}"}
+{"t":"p","id":"preservation.6","v":[{"t":"text","v":"Expected hash:"}]}
+{"t":"math","id":"eq.blob-hash","v":"h_B = H(b)"}
+{"t":"p","id":"preservation.7","v":[{"t":"text","v":"The verifier checks:"}]}
+{"t":"math","id":"eq.verify-blob","v":"H(b) = h_B"}
+{"t":"p","id":"preservation.8","v":[{"t":"text","v":"If valid, it signs a receipt:"}]}
+{"t":"math","id":"eq.receipt","v":"\\rho = \\operatorname{Sign}_{sk_V}(\\text{provider},\\text{blob},h_B,t)"}
+{"t":"p","id":"preservation.9","v":[{"t":"text","v":"No proof, no reward."}]}
+{"t":"h1","id":"h1.rewards","v":"28. Rewards"}
+{"t":"p","id":"rewards.1","v":[{"t":"text","v":"Let the epoch reward pool be:"}]}
+{"t":"math","id":"eq.reward-pool","v":"E"}
+{"t":"p","id":"rewards.2","v":[{"t":"text","v":"Each node "},{"t":"math_inline","v":"i"},{"t":"text","v":" receives:"}]}
+{"t":"math","id":"eq.node-reward","v":"R_i = E \\cdot \\frac{U_i}{\\sum_{j=1}^{N} U_j}"}
+{"t":"p","id":"rewards.3","v":[{"t":"text","v":"where "},{"t":"math_inline","v":"U_i"},{"t":"text","v":" is node usefulness score."}]}
+{"t":"p","id":"rewards.4","v":[{"t":"text","v":"A useful score:"}]}
+{"t":"math","id":"eq.usefulness-score","v":"U_i = \\alpha F_i + \\beta S_i + \\gamma Q_i + \\delta C_i + \\epsilon L_i + \\zeta A_i + \\eta B_i - \\theta P_i"}
+{"t":"p","id":"rewards.5","v":[{"t":"text","v":"Where "},{"t":"math_inline","v":"F_i"},{"t":"text","v":" is full replica score, "},{"t":"math_inline","v":"S_i"},{"t":"text","v":" is shard storage score, "},{"t":"math_inline","v":"Q_i"},{"t":"text","v":" is retrieval or service score, "},{"t":"math_inline","v":"C_i"},{"t":"text","v":" is challenge success score, "},{"t":"math_inline","v":"L_i"},{"t":"text","v":" is reconstruction contribution score, "},{"t":"math_inline","v":"A_i"},{"t":"text","v":" is uptime or age score, "},{"t":"math_inline","v":"B_i"},{"t":"text","v":" is rarity or repair bonus, and "},{"t":"math_inline","v":"P_i"},{"t":"text","v":" is penalties."}]}
+{"t":"p","id":"rewards.6","v":[{"t":"text","v":"Rewards should flow toward useful preservation."}]}
+{"t":"p","id":"rewards.7","v":[{"t":"text","v":"If a record is over-hosted, reward drops."}]}
+{"t":"p","id":"rewards.8","v":[{"t":"text","v":"If a record is at risk, reward rises."}]}
+{"t":"p","id":"rewards.9","v":[{"t":"text","v":"This makes the network self-healing."}]}
+{"t":"h1","id":"h1.currency","v":"29. Currency Layer"}
+{"t":"p","id":"currency.1","v":[{"t":"text","v":"Scroll can have a native coin: SCRL."}]}
+{"t":"p","id":"currency.2","v":[{"t":"text","v":"SCRL should be earned only by useful preservation."}]}
+{"t":"list","id":"currency.schedule","v":["Max supply: 21,000,000 SCRL","Initial epoch reward: 50 SCRL","Epoch interval: 10 minutes","Halving interval: 210,000 epochs","Genesis supply: 0"],"style":"unordered"}
+{"t":"p","id":"currency.3","v":[{"t":"text","v":"But the epoch reward is not paid entirely to one miner."}]}
+{"t":"list","id":"currency.split","v":["85% archive hosts","10% auditors/challengers","5% block producer"],"style":"unordered"}
+{"t":"p","id":"currency.4","v":[{"t":"text","v":"SCRL utility includes publishing to the public archive, registering names, renewing names, funding preservation bonds, paying priority replication, paying recovery bounties, transferring ownership, fractionalizing ownership, escrowing documents, and indirectly anchoring to Bitcoin."}]}
+{"t":"quote","id":"quote.currency.1","v":"Creating a local Scroll is free. Asking the network to preserve it costs SCRL or funded rewards."}
+{"t":"quote","id":"quote.currency.2","v":"Bitcoin pays miners to secure financial history. Scroll pays preservers to keep human history reconstructable."}
+{"t":"h1","id":"h1.name-system","v":"30. Scroll Name System"}
+{"t":"p","id":"names.1","v":[{"t":"text","v":"Humans need names."}]}
+{"t":"code","id":"code.name-examples","v":"scroll://solomon.scroll/whitepaper\nscroll://zakk.scroll/research\nscroll://bitcoin.scroll/whitepaper","lang":"text"}
+{"t":"quote","id":"quote.names.1","v":"One exact name, one owner. Many paths under that name."}
+{"t":"p","id":"names.2","v":[{"t":"text","v":"A name record:"}]}
+{"t":"code","id":"code.name-record","v":"{\n  \"event_type\": \"register_name\",\n  \"name\": \"solomon.scroll\",\n  \"owner\": \"scrollpub:...\",\n  \"expires_at\": \"2027-05-04T00:00:00Z\",\n  \"signature\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"names.3","v":[{"t":"text","v":"A path record:"}]}
+{"t":"code","id":"code.path-record","v":"{\n  \"event_type\": \"set_name_record\",\n  \"name\": \"solomon.scroll\",\n  \"path\": \"/whitepaper\",\n  \"target_scroll_id\": \"scrl:875c...\",\n  \"target_package_hash\": \"...\",\n  \"signature\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"names.4","v":[{"t":"text","v":"The name helps humans."}]}
+{"t":"p","id":"names.5","v":[{"t":"text","v":"The hash proves truth."}]}
+{"t":"h1","id":"h1.ownership","v":"31. Ownership"}
+{"t":"p","id":"ownership.1","v":[{"t":"text","v":"Scroll separates authorship from ownership."}]}
+{"t":"code","id":"code.ownership-roles","v":"Author = who created and signed it.\nOwner = who currently controls it.\nHolder = who can access/decrypt it.\nHost = node preserving encrypted data.","lang":"text"}
+{"t":"code","id":"code.ownership-rule","v":"Authorship is immutable.\nOwnership is transferable.\nAccess is controllable.\nHosting is blind.","lang":"text"}
+{"t":"p","id":"ownership.2","v":[{"t":"text","v":"Ownership transfer event:"}]}
+{"t":"code","id":"code.ownership-transfer","v":"{\n  \"event_type\": \"ownership_transfer\",\n  \"scroll_id\": \"scrl:875c...\",\n  \"package_hash\": \"...\",\n  \"from_owner\": \"scrollpub:Solomon...\",\n  \"to_owner\": \"scrollpub:Zakk...\",\n  \"transfer_number\": 1,\n  \"signature_by_from_owner\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"ownership.3","v":[{"t":"text","v":"The app verifies the ownership chain."}]}
+{"t":"p","id":"ownership.4","v":[{"t":"text","v":"The original document hash never changes."}]}
+{"t":"quote","id":"quote.ownership.1","v":"A Scroll’s authorship is history. A Scroll’s ownership is state."}
+{"t":"h1","id":"h1.fractional-ownership","v":"32. Fractional Ownership"}
+{"t":"p","id":"fractional.1","v":[{"t":"text","v":"A Scroll can remain one immutable original while its ownership becomes many."}]}
+{"t":"p","id":"fractional.2","v":[{"t":"text","v":"The original file is never divided."}]}
+{"t":"p","id":"fractional.3","v":[{"t":"text","v":"Only the title layer is fractionalized."}]}
+{"t":"code","id":"code.fractional-model","v":"declaration.scroll\n→ one original package hash\n→ one author/provenance record\n→ many ownership shares","lang":"text"}
+{"t":"p","id":"fractional.4","v":[{"t":"text","v":"Fractionalization event:"}]}
+{"t":"code","id":"code.fractionalize-event","v":"{\n  \"event_type\": \"fractionalize_scroll\",\n  \"scroll_id\": \"scrl:declaration...\",\n  \"package_hash\": \"abc123...\",\n  \"owner\": \"scrollpub:current_owner...\",\n  \"share_contract_id\": \"frac:declaration...\",\n  \"total_shares\": 10000,\n  \"share_symbol\": \"DECLARE\",\n  \"rights\": {\n    \"governance\": true,\n    \"revenue_share\": true,\n    \"transferable\": true,\n    \"access_rights\": false,\n    \"custody_vote\": true\n  },\n  \"created_at\": \"2026-05-04T00:00:00Z\",\n  \"signature_by_owner\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"fractional.5","v":[{"t":"text","v":"Share transfer event:"}]}
+{"t":"code","id":"code.share-transfer-event","v":"{\n  \"event_type\": \"fractional_share_transfer\",\n  \"share_contract_id\": \"frac:declaration...\",\n  \"from\": \"scrollpub:alice...\",\n  \"to\": \"scrollpub:zakk...\",\n  \"shares\": 100,\n  \"transfer_number\": 42,\n  \"signature_by_from_owner\": \"...\"\n}","lang":"json"}
+{"t":"p","id":"fractional.6","v":[{"t":"text","v":"If total shares are "},{"t":"math_inline","v":"T"},{"t":"text","v":" and holder "},{"t":"math_inline","v":"i"},{"t":"text","v":" owns "},{"t":"math_inline","v":"s_i"},{"t":"text","v":", then ownership percentage is:"}]}
+{"t":"math","id":"eq.ownership-percentage","v":"O_i = \\frac{s_i}{T}"}
+{"t":"p","id":"fractional.7","v":[{"t":"text","v":"If the Scroll earns revenue "},{"t":"math_inline","v":"R"},{"t":"text","v":", then holder payout is:"}]}
+{"t":"math","id":"eq.holder-payout","v":"P_i = R \\cdot \\frac{s_i}{T}"}
+{"t":"p","id":"fractional.8","v":[{"t":"text","v":"Voting power can use the same model:"}]}
+{"t":"math","id":"eq.voting-power","v":"V_i = \\frac{s_i}{T}"}
+{"t":"p","id":"fractional.9","v":[{"t":"text","v":"Example: total shares are 10,000, Zakk owns 100, and revenue is 1,000 SCRL."}]}
+{"t":"math","id":"eq.zakk-payout","v":"P_{Zakk} = 1000 \\cdot \\frac{100}{10000} = 10"}
+{"t":"p","id":"fractional.10","v":[{"t":"text","v":"Zakk receives 10 SCRL."}]}
+{"t":"p","id":"fractional.11","v":[{"t":"text","v":"A fractional Scroll share may represent economic rights, governance rights, access rights, transfer rights, buyout rights, stewardship rights, and archive funding rights."}]}
+{"t":"p","id":"fractional.12","v":[{"t":"text","v":"For public-domain works, fractional ownership applies to this verified Scroll package and its protocol title, not exclusive legal ownership of the underlying public-domain work."}]}
+{"t":"quote","id":"quote.fractional.1","v":"The record stays whole. The title can be shared."}
+{"t":"h1","id":"h1.better-than-nfts","v":"33. Better Than NFTs"}
+{"t":"p","id":"nft.1","v":[{"t":"text","v":"Most NFTs are tokenized references."}]}
+{"t":"code","id":"code.nft-pointer","v":"NFT token\n→ metadata URL\n→ image URL\n→ hosted somewhere else","lang":"text"}
+{"t":"p","id":"nft.2","v":[{"t":"text","v":"Scroll is different."}]}
+{"t":"code","id":"code.scroll-ownership","v":"Scroll ownership\n→ actual verifiable file package\n→ proof\n→ author signature\n→ ownership chain\n→ fractional title\n→ blind hosted data\n→ reconstructability status","lang":"text"}
+{"t":"quote","id":"quote.nft.1","v":"NFT = tokenized reference. Scroll = owned, signed, reconstructable file object."}
+{"t":"quote","id":"quote.nft.2","v":"NFTs made ownership point at files. Scroll makes the file itself ownable."}
+{"t":"h1","id":"h1.escrow","v":"34. Escrow"}
+{"t":"p","id":"escrow.1","v":[{"t":"text","v":"Because Scroll has ownership, escrow becomes natural."}]}
+{"t":"p","id":"escrow.2","v":[{"t":"text","v":"A Scroll escrow can coordinate ownership transfer, fractional share transfer, payment, access key delivery, verification, and release conditions."}]}
+{"t":"list","id":"escrow.flow","v":["Seller owns sealed Scroll or fractional shares.","Buyer funds escrow.","Seller transfers ownership or shares into escrow.","Seller encrypts access key to buyer if needed.","Buyer decrypts and verifies.","Escrow releases payment.","Ownership or shares transfer to buyer."],"style":"ordered"}
+{"t":"p","id":"escrow.3","v":[{"t":"text","v":"Escrow verifies package hash matches, signature is valid, seller owned it, payment was funded, access was delivered, buyer verified, and ownership transferred."}]}
+{"t":"quote","id":"quote.escrow.1","v":"A Scroll can be written, signed, preserved, owned, fractionalized, transferred, and escrowed without changing the original record."}
+{"t":"h1","id":"h1.counters","v":"35. Counters and History"}
+{"t":"p","id":"counters.1","v":[{"t":"text","v":"Counters should not be editable fields."}]}
+{"t":"p","id":"counters.2","v":[{"t":"text","v":"They should be derived from chain events."}]}
+{"t":"list","id":"counters.list","v":["Verified retrievals","Successful reconstructions","Transfers","Fractional share transfers","Citations","Repairs","Full replicas","Available shards","Last served","Ownership changes"],"style":"unordered"}
+{"t":"code","id":"code.counters-ui","v":"Verified Retrievals: 18,204\nSuccessful Reconstructions: 1,392\nOwnership Transfers: 4\nShare Transfers: 1,204\nFull Replicas: 27\nR-Score: 99.997%","lang":"text"}
+{"t":"quote","id":"quote.counters.1","v":"Never store counters as mutable fields. Store signed events. Derive counters from events. Anchor event history."}
+{"t":"h1","id":"h1.privacy","v":"36. Privacy"}
+{"t":"p","id":"privacy.1","v":[{"t":"text","v":"Scroll privacy has several layers."}]}
+{"t":"h2","id":"h2.content-privacy","v":"36.1 Content Privacy"}
+{"t":"p","id":"privacy.content.1","v":[{"t":"text","v":"Content privacy is provided by encrypted sealed payloads."}]}
+{"t":"h2","id":"h2.metadata-privacy","v":"36.2 Metadata Privacy"}
+{"t":"p","id":"privacy.metadata.1","v":[{"t":"text","v":"Metadata privacy means no plaintext title, topic, or author in sealed archive records unless the author chooses public mode."}]}
+{"t":"h2","id":"h2.size-privacy","v":"36.3 Size Privacy"}
+{"t":"p","id":"privacy.size.1","v":[{"t":"text","v":"Size privacy can be improved by padding into size buckets such as 256 KB, 1 MB, 4 MB, 16 MB, 64 MB, and 256 MB."}]}
+{"t":"h2","id":"h2.reader-privacy","v":"36.4 Reader Privacy"}
+{"t":"p","id":"privacy.reader.1","v":[{"t":"text","v":"Reader privacy can later use Tor/I2P-style relays or private request mixing."}]}
+{"t":"h2","id":"h2.node-privacy","v":"36.5 Node Privacy"}
+{"t":"p","id":"privacy.node.1","v":[{"t":"text","v":"Node privacy means nodes store opaque blobs without knowing content."}]}
+{"t":"quote","id":"quote.privacy.1","v":"The network preserves bytes. The reader unlocks meaning."}
+{"t":"h1","id":"h1.bitcoin-anchoring","v":"37. Bitcoin Anchoring"}
+{"t":"p","id":"bitcoin.1","v":[{"t":"text","v":"Bitcoin is not Scroll’s database."}]}
+{"t":"p","id":"bitcoin.2","v":[{"t":"text","v":"Bitcoin is Scroll’s external clock."}]}
+{"t":"p","id":"bitcoin.3","v":[{"t":"text","v":"Scroll can anchor genesis block hash, archive epoch roots, high-value Scroll proofs, ownership checkpoints, and recovery events."}]}
+{"t":"p","id":"bitcoin.4","v":[{"t":"text","v":"Genesis anchor:"}]}
+{"t":"code","id":"code.genesis-anchor","v":"Scroll whitepaper\n→ genesis .scroll\n→ genesis block\n→ genesis block hash\n→ Bitcoin OP_RETURN","lang":"text"}
+{"t":"p","id":"bitcoin.5","v":[{"t":"text","v":"Epoch anchor:"}]}
+{"t":"math","id":"eq.epoch-anchor","v":"E_t = H(\\text{previous epoch hash} \\parallel \\text{publish root} \\parallel \\text{name root} \\parallel \\text{ownership root} \\parallel \\text{fractional ownership root} \\parallel \\text{host root} \\parallel \\text{reward root} \\parallel \\text{reconstructability root})"}
+{"t":"p","id":"bitcoin.6","v":[{"t":"text","v":"Anchor payload:"}]}
+{"t":"code","id":"code.anchor-payload","v":"SCRLEPOCH01 || E_t","lang":"text"}
+{"t":"p","id":"bitcoin.7","v":[{"t":"text","v":"Bitcoin proves that this exact Scroll archive state existed no later than this Bitcoin block."}]}
+{"t":"quote","id":"quote.bitcoin.1","v":"Bitcoin is Scroll’s clock, not Scroll’s database."}
+{"t":"h1","id":"h1.genesis-block","v":"38. Genesis Block"}
+{"t":"p","id":"genesis.1","v":[{"t":"text","v":"The first Scroll should be the Scroll whitepaper itself."}]}
+{"t":"list","id":"genesis.launch","v":["Write final whitepaper.","Convert it into content.smd and content.jsonl.","Publish as scroll-genesis-whitepaper.scroll.","Sign with Solomon author key.","Create Scroll genesis block.","Include the whitepaper package hash.","Register scroll.scroll/whitepaper.","Start first node.","Anchor genesis block hash to Bitcoin.","Every future node verifies and preserves genesis."],"style":"ordered"}
+{"t":"quote","id":"quote.genesis.1","v":"The first Scroll is this whitepaper. If the network works, this document should never need a website to survive."}
+{"t":"h1","id":"h1.user-experience","v":"39. User Experience"}
+{"t":"p","id":"ux.1","v":[{"t":"text","v":"Normal opening flow:"}]}
+{"t":"code","id":"code.ux-open","v":"Open Scroll\nType: solomon.scroll/whitepaper","lang":"text"}
+{"t":"p","id":"ux.2","v":[{"t":"text","v":"The app shows:"}]}
+{"t":"code","id":"code.ux-progress","v":"Finding record...\nRetrieving encrypted fragments...\nReconstructing original...\nVerifying package hash...\nVerifying author signature...\nOpening document...","lang":"text"}
+{"t":"p","id":"ux.3","v":[{"t":"text","v":"Final screen:"}]}
+{"t":"code","id":"code.ux-valid","v":"VALID ORIGINAL\n\nThis document was reconstructed from the Scroll network.\nThe package hash matches.\nThe author signature is valid.\nThe record has not been altered.","lang":"text"}
+{"t":"p","id":"ux.4","v":[{"t":"text","v":"Advanced panel:"}]}
+{"t":"list","id":"ux.advanced","v":["Scroll ID","Package hash","Document hash","Merkle root","Author ID","Co-author signatures","Current owner","Fractional ownership status","R-Score","Full replicas","Available shards","Last served","Bitcoin anchor"],"style":"unordered"}
+{"t":"p","id":"ux.5","v":[{"t":"text","v":"Normal people see confidence."}]}
+{"t":"p","id":"ux.6","v":[{"t":"text","v":"Technical people can inspect proof."}]}
+{"t":"h1","id":"h1.machine-readability-ai","v":"40. Machine Readability and AI"}
+{"t":"p","id":"ai.1","v":[{"t":"text","v":"Scroll is valuable to machines because it removes guesswork."}]}
+{"t":"p","id":"ai.2","v":[{"t":"text","v":"AI systems today read PDFs, screenshots, web pages, OCR text, HTML junk, duplicated articles, changed pages, and dead links."}]}
+{"t":"p","id":"ai.3","v":[{"t":"text","v":"Scroll gives machines stable source, exact version, structured blocks, math as math, signed author, co-author signatures, hashes, citations, ownership, license terms, and reconstructability proof."}]}
+{"t":"p","id":"ai.4","v":[{"t":"text","v":"A machine can ask: What is the title? Who signed this? What equations does it contain? What paragraphs changed between versions? What citations does it contain? What does it cite? Who owns it? Who owns shares of it? Can it be retrieved again? Is it licensed for training? Is this the original?"}]}
+{"t":"p","id":"ai.5","v":[{"t":"text","v":"The Scroll can answer directly."}]}
+{"t":"quote","id":"quote.ai.1","v":"The web gave AI information. Scroll gives AI provenance."}
+{"t":"quote","id":"quote.ai.2","v":"AI does not just need more data. It needs records it can trust, cite, verify, and retrieve again."}
+{"t":"h1","id":"h1.security-model","v":"41. Security Model"}
+{"t":"p","id":"security.1","v":[{"t":"text","v":"Scroll defends against document alteration, fake authorship, fake co-author signatures, fake ownership transfer, fake fractional shares, selective host censorship, dead links, domain loss, server shutdown, fake retrieval claims, node disappearance, archive bloat, state bloat, spam publishing, and lost file identity."}]}
+{"t":"p","id":"security.2","v":[{"t":"text","v":"It does this using hashes, signatures, Merkle roots, sealed encryption, blind storage, archive chain events, retrieval receipts, challenge proofs, ownership chains, fractional ownership ledgers, reconstructability scoring, and Bitcoin anchors."}]}
+{"t":"p","id":"security.3","v":[{"t":"text","v":"Scroll cannot honestly guarantee that a file survives if every copy and every fragment disappears forever."}]}
+{"t":"p","id":"security.4","v":[{"t":"text","v":"But it can guarantee that the original remains identifiable by hash, altered copies fail verification, the network can resurrect the original if matching bytes return, and as long as enough fragments survive, the original can be reconstructed."}]}
+{"t":"h1","id":"h1.implementation-roadmap","v":"42. Implementation Roadmap"}
+{"t":"h2","id":"h2.phase-0","v":"Phase 0 — Local Core"}
+{"t":"list","id":"roadmap.phase0","v":["author keys","content.smd","content.jsonl","proof.json","signature.json","manifest.json",".scroll package","local verification","desktop shell"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-1","v":"Phase 1 — Reader"}
+{"t":"list","id":"roadmap.phase1","v":["human-readable viewer","math rendering","proof panel","package inspector","print/export view"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-2","v":"Phase 2 — Sealed Scrolls"}
+{"t":"list","id":"roadmap.phase2","v":["compression","padding","encryption","password unlock","sealed IDs","outer manifests"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-3","v":"Phase 3 — Local Archive Chain"}
+{"t":"list","id":"roadmap.phase3","v":["archive_ledger.jsonl","publish events","host commitments","ownership events","name records"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-4","v":"Phase 4 — Two-Node Sync"}
+{"t":"list","id":"roadmap.phase4","v":["Node A hosts","Node B connects","Node B verifies","Node B mirrors"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-5","v":"Phase 5 — Proof-of-Service"}
+{"t":"list","id":"roadmap.phase5","v":["random challenges","serve encrypted blob","signed receipts","archive score"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-6","v":"Phase 6 — Shards and Reconstruction"}
+{"t":"list","id":"roadmap.phase6","v":["chunking","erasure coding","reconstruction tests","R-Score"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-7","v":"Phase 7 — Ownership and Escrow"}
+{"t":"list","id":"roadmap.phase7","v":["ownership transfers","access-key transfer","escrow contracts"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-8","v":"Phase 8 — Fractional Ownership"}
+{"t":"list","id":"roadmap.phase8","v":["fractionalize_scroll event","share contracts","share transfers","governance votes","revenue distribution","buyout rules"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-9","v":"Phase 9 — Scroll Name System"}
+{"t":"list","id":"roadmap.phase9","v":["one-name-one-owner","path records","renewals","scroll:// handler"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-10","v":"Phase 10 — Rewards"}
+{"t":"list","id":"roadmap.phase10","v":["Archive Score","SCRL testnet","reward epochs","penalties","repair bounties"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-11","v":"Phase 11 — Bitcoin Anchors"}
+{"t":"list","id":"roadmap.phase11","v":["genesis anchor","epoch anchors","anchor verification"],"style":"unordered"}
+{"t":"h2","id":"h2.phase-12","v":"Phase 12 — Mainnet"}
+{"t":"list","id":"roadmap.phase12","v":["genesis whitepaper","first public node","first mirror nodes","first archive rewards"],"style":"unordered"}
+{"t":"h1","id":"h1.final-summary","v":"43. Final System Summary"}
+{"t":"p","id":"summary.1","v":[{"t":"text","v":"Scroll is not just a blockchain."}]}
+{"t":"p","id":"summary.2","v":[{"t":"text","v":"Scroll is a document format, structured data standard, math-native publishing format, blind storage system, archive chain, naming system, authorship protocol, ownership protocol, fractional ownership layer, escrow layer, reward network, reconstruction protocol, and Bitcoin-anchored timestamp system."}]}
+{"t":"p","id":"summary.3","v":[{"t":"text","v":"The "},{"t":"code_inline","v":".scroll"},{"t":"text","v":" file is the record. The structured block stream is the meaning. The math is stored as math. The sealed blobs are the blind storage form. The nodes preserve the encrypted pieces. The archive chain remembers what exists. The rewards keep nodes useful. The name system makes it human. The ownership chain makes it transferable. The fractional layer makes it shareable. The escrow layer makes it tradeable. The Bitcoin anchor gives it external time. The app reconstructs the original and says VALID ORIGINAL."}]}
+{"t":"quote","id":"quote.summary.1","v":"A Scroll is not online because a server hosts it. A Scroll is alive because the network can still reconstruct it."}
+{"t":"quote","id":"quote.summary.2","v":"Bitcoin protects value from being rewritten. Scroll protects records from being erased."}
+{"t":"h1","id":"h1.references","v":"References"}
+{"t":"references","id":"references.full","v":[{"id":"ref.bitcoin","number":1,"title":"Bitcoin: A Peer-to-Peer Electronic Cash System","author":"Satoshi Nakamoto","year":"2008","url":"https://bitcoin.org/bitcoin.pdf","relevance":"Peer-to-peer timestamped history, proof-of-work, public chain of financial record, and genesis anchoring inspiration."},{"id":"ref.ipfs","number":2,"title":"IPFS Documentation: Content Addressing and CIDs","author":"IPFS Project","url":"https://docs.ipfs.tech/concepts/content-addressing/","relevance":"Content addressing by hash rather than server location."},{"id":"ref.filecoin","number":3,"title":"Filecoin Documentation: Proofs","author":"Filecoin Project","url":"https://docs.filecoin.io/basics/the-blockchain/proofs/","relevance":"Storage proofs, Proof-of-Replication, Proof-of-Spacetime, and storage-provider incentive precedent."},{"id":"ref.bittorrent-bep52","number":4,"title":"BEP 52: The BitTorrent Protocol Specification v2","author":"BitTorrent Enhancement Proposals","url":"https://www.bittorrent.org/beps/bep_0052.html","relevance":"Merkle piece verification and peer-to-peer chunk distribution."},{"id":"ref.arweave-yellowpaper","number":5,"title":"Arweave Yellow Paper","author":"Arweave","url":"https://www.arweave.org/yellow-paper.pdf","relevance":"Permanent storage ambition and incentive-backed data preservation."},{"id":"ref.tor-onion","number":6,"title":"Tor Specification: Encoding Onion Addresses","author":"Tor Project","url":"https://spec.torproject.org/rend-spec/encoding-onion-addresses.html","relevance":"Self-authenticating cryptographic addresses and private access inspiration."},{"id":"ref.ens-resolution","number":7,"title":"ENS Documentation: Resolution","author":"Ethereum Name Service","url":"https://docs.ens.domains/resolution/","relevance":"Human-readable decentralized name resolution and resolver architecture."},{"id":"ref.celestia-da","number":8,"title":"Celestia Documentation: Data Availability Sampling and Light Nodes","author":"Celestia","url":"https://docs.celestia.org/operate/data-availability/light-node/quickstart/","relevance":"Separation of consensus and data availability, light-node sampling, and scale design."}]}
+{"t":"end","id":"end","v":"End of Scroll Genesis Whitepaper Draft v0.1"}

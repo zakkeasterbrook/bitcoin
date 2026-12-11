@@ -16,6 +16,7 @@ I mine Bitcoin, operate my own full node and work directly with blockchain data.
 | [Whitepaper comparison](archives/whitepaper-comparison.md) | October 2008 and March 2009 editions |
 | [Early mining](chain-analysis/README.md) | Coinbase counters, reward transactions and signature evidence |
 | [NewLibertyStandard](chain-analysis/new-liberty-standard.md) | Early exchange transactions and mining keys |
+| [BitBucks](protocols/bitbucks.md) | April 2025 design for a physical 1,000-sat NFC note |
 | [Protocol experiments](protocols/README.md) | SatScroll, BESIGN and Scroll design notes |
 
 ## Verification
@@ -38,6 +39,6 @@ The examples verify specific calculations and recorded inputs, not every claim i
 
 [Timeline](TIMELINE.md) · [Historical sources](archives/README.md) · [Original artifact index](archives/originals/README.md) · [Papers and notes](papers/README.md) · [Node and mining](node/README.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
 
-Original binary documents are pending import. Historical observations, hypotheses and protocol drafts are distinguished from verified results. Draft dates are not publication dates. Some analysis and code were prepared with AI assistance.
+Download the [archival files](archives/originals/README.md), [papers](papers/README.md) and [audit datasets](datasets/README.md). Verify the imported files with `sha256sum -c SHA256SUMS` from the repository root. Historical observations, hypotheses and protocol drafts are distinguished from verified results. Draft dates are not publication dates. Some analysis and code were prepared with AI assistance.
 
 — Zakk Easterbrook
