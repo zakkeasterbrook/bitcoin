@@ -9,3 +9,5 @@
 - [Protocol designs](../protocols/README.md)
 
 These are public technical notes, not the complete original PDF reports. Original PDFs remain pending import.
+
+[Bitcoin-backed timestamping procedure](timestamping.md).
