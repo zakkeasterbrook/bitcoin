@@ -1,9 +1,7 @@
 # BitBucks
 
-In April 2025 I sketched a physical Bitcoin bearer note called a Bit Buck. The face value on the original design was **1,000 sats (0.00001000 BTC)**. The idea was to hand someone a note and let them tap it with an NFC reader.
+In April 2025 I sketched a paper Bitcoin note with an NFC tag. I called it a Bit Buck and put **1,000 sats** on the face. I wanted to be able to hand it to someone and let them tap it with a reader.
 
-The design raises a practical question. A recipient can check the funding output on their own node, but that check cannot tell them whether someone copied the redemption key before handing over the note. An NFC tag alone gives the recipient no assurance of exclusive control. Moving the funds to a fresh key controlled by the recipient would settle the transfer on-chain.
+The tricky part was the handoff. If you gave me the note, I could check on my node that the 1,000 sats were still there. How would I know whether you’d kept a copy of the key? Tapping the tag couldn’t tell me that. I’d have to move the sats to a key of my own before I could count on spending them.
 
-This entry documents the design stage. The denomination describes the sketch. Funding, issuance and a working redemption system are unverified.
-
-— Zakk Easterbrook
+What I have from April is the design sketch. I haven’t documented a funded note or a redemption test.

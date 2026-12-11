@@ -1,8 +1,6 @@
-# Protocol experiments
+# Protocol drafts
 
-- [BitBucks](bitbucks.md) (April 2025): a physical NFC bearer-note design denominated in sats.
-- SatScroll (2025): proposed Bitcoin-anchored records, hash-linked identity, signatures, Taproot inscriptions and economic weighting. Economic stake does not establish factual truth.
-- BESIGN (2025): document signing concept using Bitcoin-compatible message signatures and timestamps.
-- Scroll (May 4, 2026): structured records, reconstruction and Bitcoin anchoring; draft credits Solomon as author display and Zakk Easterbrook as originator.
-
-These are design proposals, not claims of deployed or audited implementations.
+- [BitBucks](bitbucks.md). In April 2025 I sketched a 1,000-sat bearer note you could tap with an NFC reader.
+- [SatScroll](../papers/SatScrolls-public.pdf). My 2025 draft explored signing records, linking them by hash, and anchoring them to Bitcoin. It also asked how much weight to give a record when someone has put money behind it.
+- **BESIGN**. A 2025 design for signing and timestamping documents with Bitcoin-compatible message signatures.
+- [Scroll](../papers/Scroll-Whitepaper-Renderer.pdf). The May 4, 2026 draft describes how to reconstruct a document from structured records. The [source text](scroll/content_full_detailed.jsonl) credits Solomon as the displayed author and Zakk Easterbrook as the originator.

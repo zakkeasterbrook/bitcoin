@@ -1,17 +1,15 @@
 # Patoshi timing audit
 
-Research note dated October 29, 2026; handoff October 30.
+Blocks 264 and 265 have header timestamps 71 seconds apart. The mining-analysis script linked from Jameson Lopp’s 2022 article *Was Satoshi a Greedy Miner?* reported 630 seconds. The subtraction started one block too early.
 
-Project: https://github.com/zakkeasterbrook/-patoshi-timing-audit
+I ran three versions of the test against the same 50,000 headers and 21,953 labeled heights. First I ran the published calculation. Then I fixed the timestamp assignment. Finally I implemented the sequence rule as described in the article. That last change also affects which blocks qualify.
 
-The audit examines a timestamp-assignment error in the script linked from Jameson Lopp's 2022 article Was Satoshi a Greedy Miner? It distinguishes the published implementation, a one-assignment repair and direct implementation of the stated sequence rule, holding labels fixed.
-
-The earlier report records validation of 50,000 raw headers (4,000,000 bytes), previous-hash links, proof of work, 24 retarget boundaries and median-time-past. Native PHP 8.3.6 and a separate Python implementation were compared. The original dependency lockfile was unavailable. The handoff independently records 21,953 unique labels and 1,881 legacy candidate child heights; the [offline reproduction](../datasets/README.md) returned the following counts.
-
-| Implementation | Candidate events | Header deltas below 300 seconds (including negatives) |
+| Calculation | Qualifying events | Gaps under 300 seconds, including negative gaps |
 |---|---:|---:|
 | Published script | 1,881 | 5 |
-| Timestamp assignment repaired | 400 | 144 |
-| Stated sequence rule | 754 | 276 |
+| Timestamp assignment fixed | 400 | 144 |
+| Sequence rule as written | 754 | 276 |
 
-This does not identify Satoshi or invalidate the entire Patoshi hypothesis. The full release package is not reproduced in this index.
+The [offline package](../datasets/patoshi-timing.zip) contains the headers, labels, Python code and expected CSVs. Unzip it and run `python3 reproduce.py`. It checks the header links, proof of work, median time past and 24 difficulty adjustments, then compares every result row with the saved PHP output.
+
+The original dependency lockfile was unavailable. The October 2026 audit used PHP 8.3.6 for the comparison. All three versions take the miner labels as given, so the counts leave the question of identity open. [Full audit and release](https://github.com/zakkeasterbrook/-patoshi-timing-audit)

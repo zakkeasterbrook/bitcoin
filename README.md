@@ -1,44 +1,33 @@
-# bitcoin
+# Bitcoin
 
-[![Verify examples](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml)
+I mine Bitcoin and run an unpruned full node. This is where I keep my block parsers, mining notes, and copies of early Bitcoin files.
 
-Personal Bitcoin work, experiments, historical archives and technical notes.
+Blocks 264 and 265 are a good place to start. Their timestamps are 71 seconds apart. A published mining script reported 630 seconds for that pair. I traced the extra 559 seconds to the line that picked the starting timestamp. You can rerun the comparison on the first 50,000 headers. [Timing audit](chain-analysis/patoshi-timing.md)
 
-I mine Bitcoin, operate my own full node and work directly with blockchain data. Interests include SHA-256, cryptography, early implementations, mining and protocol design.
+## At the command line
 
-## Selected work
-
-| Work | Scope |
-|---|---|
-| [Patoshi timing audit](chain-analysis/patoshi-timing.md) | Reproduction of a published timing test; 50,000 historical headers |
-| [Timestamp audit](archives/timestamp-audit.md) | Nine archive records with a uniform 420-second conversion error |
-| [Pre-release source audit](archives/source-code-audit.md) | Four archive fingerprints; 954-line truncation comparison |
-| [Whitepaper comparison](archives/whitepaper-comparison.md) | October 2008 and March 2009 editions |
-| [Early mining](chain-analysis/README.md) | Coinbase counters, reward transactions and signature evidence |
-| [NewLibertyStandard](chain-analysis/new-liberty-standard.md) | Early exchange transactions and mining keys |
-| [BitBucks](protocols/bitbucks.md) | April 2025 design for a physical 1,000-sat NFC note |
-| [Protocol experiments](protocols/README.md) | SatScroll, BESIGN and Scroll design notes |
-
-## Verification
-
-Python 3.12; standard library only.
+From the root of the repo, run the genesis header through SHA-256 and check its proof of work.
 
 ```sh
-python3 tools/merkle.py
 python3 tools/sha256_header.py
-python3 tools/timestamp_audit.py
-python3 tools/extranonce.py
-python3 tools/file_fingerprint.py README.md
 ```
 
-[Tool documentation](tools/README.md) · [Successful five-tool run](https://github.com/zakkeasterbrook/bitcoin/actions/runs/48814995128)
+The [other tools](tools/README.md) cover Merkle roots, raw block headers, coinbase data, chainwork, archive timestamps, and file hashes. They run on Python 3.12 with the standard library. For the commands I use to inspect my node, see the [Bitcoin Core RPC notes](node/rpc.md).
 
-The examples verify specific calculations and recorded inputs, not every claim in the historical audits. The Git repository itself uses SHA-256 object IDs.
+## In the archive
 
-## Archive
+| Project | What’s here |
+|---|---|
+| [Early Bitcoin source](archives/source-code-audit.md) | Two copies of `main.cpp` differ by 954 lines. The shorter copy ends before `BitcoinMiner()`. |
+| [Whitepaper drafts](archives/whitepaper-comparison.md) | The eight-page October 2008 draft and a nine-page March 2009 copy, with a comparison of the text. |
+| [Email timestamps](archives/timestamp-audit.md) | Nine archive timestamps were seven minutes off. The original date strings make the conversion easy to check. |
+| [Early mining](chain-analysis/README.md) | Block rewards, coinbase counters, and the keys behind the 2020 signed message. |
+| [NewLibertyStandard](chain-analysis/new-liberty-standard.md) | An early exchange’s published balances and the transaction outputs that match them. |
+| [BitBucks](protocols/bitbucks.md) | My April 2025 sketch for a physical Bitcoin note worth 1,000 sats. |
+| [Protocol drafts](protocols/README.md) | SatScroll, BESIGN, and Scroll. |
 
-[Timeline](TIMELINE.md) · [Historical sources](archives/README.md) · [Original artifact index](archives/originals/README.md) · [Papers and notes](papers/README.md) · [Node and mining](node/README.md) · [Citation](CITATION.cff) · [Security](SECURITY.md)
+The [original files](archives/originals/README.md), [papers](papers/README.md), and [datasets](datasets/README.md) are available here. Run `sha256sum -c SHA256SUMS` to check the downloads against the manifest. This repo also uses SHA-256 for its Git object IDs.
 
-Download the [archival files](archives/originals/README.md), [papers](papers/README.md) and [audit datasets](datasets/README.md). Verify the imported files with `sha256sum -c SHA256SUMS` from the repository root. Historical observations, hypotheses and protocol drafts are distinguished from verified results. Draft dates are not publication dates. Some analysis and code were prepared with AI assistance.
+[Timeline](TIMELINE.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [Verification runs](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml)
 
-— Zakk Easterbrook
+I used AI tools for parts of the analysis and code.
