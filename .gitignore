@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.cookie
+wallet.dat
+wallets/
+bitcoin.conf
+debug.log
+*.pem
+*.key
