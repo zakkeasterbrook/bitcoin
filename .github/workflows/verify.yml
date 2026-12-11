@@ -26,3 +26,5 @@ jobs:
       - run: python tools/merkle.py
       - run: python tools/sha256_header.py
       - run: python tools/timestamp_audit.py
+      - run: python tools/extranonce.py
+      - run: python tools/file_fingerprint.py README.md
