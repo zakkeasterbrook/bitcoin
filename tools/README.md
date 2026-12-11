@@ -3,3 +3,10 @@
 [merkle.py](merkle.py) demonstrates Bitcoin's Merkle root algorithm, including the single-transaction genesis block case. A single leaf is returned unchanged; duplication applies only to odd-sized levels with more than one leaf. This corrects the premise of the June 2, 2025 Invalid Root draft.
 
 Run `python3 tools/merkle.py`.
+
+## Other tools
+
+- `sha256_header.py`: genesis header and proof-of-work verification.
+- `timestamp_audit.py`: arithmetic check of recorded archive timestamps.
+- `extranonce.py`: candidate counter grouping using three recorded examples.
+- `file_fingerprint.py`: SHA-256 of supplied files, e.g. `python3 tools/file_fingerprint.py artifact.pdf`.
