@@ -1,36 +1,35 @@
 # Bitcoin
 
-I run my own unpruned Bitcoin Core node. This is where I keep my block parsers, notes on early miners, and copies of early Bitcoin files.
+I run my own Bitcoin Core node and keep the full chain on disk. In August 2025 I used it to decode the newspaper headline in the genesis block. The next day I had a local web explorer showing block 699,999, its coinbase, and a count of 292 transactions. [Explorer notes](node/explorer.md)
 
-Blocks 264 and 265 are a good place to start. Their timestamps are 71 seconds apart. A published mining script reported 630 seconds for that pair. I traced the extra 559 seconds to the line that picked the starting timestamp. You can rerun the comparison on the first 50,000 headers. [Timing audit](chain-analysis/patoshi-timing.md)
+One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 seconds apart**, but a published mining script counted **630 seconds**. It started the clock one block too early. Fixing that line and implementing the rule described in the article gave two different results. You can run all three calculations on the same headers. [Patoshi timing audit](chain-analysis/patoshi-timing.md)
 
-## At the command line
+## Work you can check
 
-From the root of the repo, run the genesis header through SHA-256 and check its proof of work.
+| Project | What I checked |
+|---|---|
+| [The first 500 blocks](datasets/README.md#the-first-500-blocks) | Rebuilt the transaction history from raw blocks. Block 496 has three inputs, one 61 BTC output, and zero fee. |
+| [The 2020 signed message](datasets/2020-signatures/README.md) | Matched 21 signatures copied into a forum archive to their public keys, then checked the 11 matching reward spends in the December dataset. |
+| [Early source code](archives/source-code-audit.md) | One archived copy of `main.cpp` stops 954 lines early. The missing section includes `BitcoinMiner()`. |
+| [Email timestamps](archives/timestamp-audit.md) | Nine messages show the same seven-minute error when you compare the archive times with the original date strings. |
+| [Whitepaper drafts](archives/whitepaper-comparison.md) | Compared the eight-page October 2008 draft with a nine-page March 2009 copy. Both PDFs are here. |
+| [NewLibertyStandard](chain-analysis/new-liberty-standard.md) | Compared an early exchange’s published inventory figures with transaction outputs, then followed the 154.82 BTC output into a later spend. |
+
+## Things I’ve built and sketched
+
+[BitBucks](protocols/bitbucks.md) started as a drawing of a 1,000-sat NFC note. My [explorer and Block World notes](node/explorer.md) go back to the summer of 2025. [SatScroll, BESIGN, and Scroll](protocols/README.md) are my drafts on signed records and documents. I also kept notes on two separate chain experiments, [AtomChain and Ecoin](protocols/chain-experiments.md).
+
+## Run it
+
+This checks the genesis header and its proof of work using Python’s standard library.
 
 ```sh
 python3 tools/sha256_header.py
 ```
 
-The [other tools](tools/README.md) cover Merkle roots, raw block headers, coinbase data, chainwork, archive timestamps, and file hashes. They run on Python 3.12 with the standard library. For the commands I use to inspect my node, see the [Bitcoin Core RPC notes](node/rpc.md).
+The [tools](tools/README.md) also cover Merkle roots, coinbase data, chainwork, and raw block files. The [audit datasets](datasets/README.md) have their own verification instructions. Run `sha256sum -c SHA256SUMS` from the repository root to check the archived downloads.
 
-## In the archive
-
-| Project | What’s here |
-|---|---|
-| [Early Bitcoin source](archives/source-code-audit.md) | Two copies of `main.cpp` differ by 954 lines. The shorter copy ends before `BitcoinMiner()`. |
-| [Whitepaper drafts](archives/whitepaper-comparison.md) | The eight-page October 2008 draft and a nine-page March 2009 copy, with a comparison of the text. |
-| [Email timestamps](archives/timestamp-audit.md) | Nine archive timestamps were seven minutes off. The original date strings make the conversion easy to check. |
-| [Early mining](chain-analysis/README.md) | Block rewards, coinbase counters, and the keys behind the 2020 signed message. |
-| [NewLibertyStandard](chain-analysis/new-liberty-standard.md) | An early exchange’s published balances and the transaction outputs that match them. |
-| [BitBucks](protocols/bitbucks.md) | My April 2025 sketch for a physical Bitcoin note worth 1,000 sats. |
-| [Protocol drafts](protocols/README.md) | SatScroll, BESIGN, and Scroll. |
-
-The [original files](archives/originals/README.md), [papers](papers/README.md), and [datasets](datasets/README.md) are available here. Run `sha256sum -c SHA256SUMS` to check the downloads against the manifest. This repo also uses SHA-256 for its Git object IDs.
-
-[Timeline](TIMELINE.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [Verification runs](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml)
-
-I used AI tools for parts of the analysis and code.
+[Original files](archives/originals/README.md) · [Papers](papers/README.md) · [Timeline](TIMELINE.md) · [Methods and sources](datasets/README.md#methods-and-sources) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [Verification runs](https://github.com/zakkeasterbrook/bitcoin/actions/workflows/verify.yml)
 
 > “I lost all my BTC in a tragic boating accident.”
 >
