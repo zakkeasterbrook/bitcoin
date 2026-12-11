@@ -10,3 +10,7 @@ Run `python3 tools/merkle.py`.
 - `timestamp_audit.py`: arithmetic check of recorded archive timestamps.
 - `extranonce.py`: candidate counter grouping using three recorded examples.
 - `file_fingerprint.py`: SHA-256 of supplied files, e.g. `python3 tools/file_fingerprint.py artifact.pdf`.
+
+## Raw block files
+
+`python3 tools/block_headers.py /path/to/blk00000.dat` reads unencrypted mainnet block records and prints header hashes and timestamps. It does not validate transactions or reconstruct chain order. Run `python3 -m unittest discover -s tools -p 'test_*.py'` for framing tests.
