@@ -14,3 +14,6 @@ Run `python3 tools/merkle.py`.
 ## Raw block files
 
 `python3 tools/block_headers.py /path/to/blk00000.dat` reads unencrypted mainnet block records and prints header hashes and timestamps. It does not validate transactions or reconstruct chain order. Run `python3 -m unittest discover -s tools -p 'test_*.py'` for framing tests.
+
+- `chainwork.py`: compact target, difficulty and per-block work.
+- `coinbase.py`: direct data-push decoding for historical coinbase scripts; does not infer ownership or decode arbitrary Script.
