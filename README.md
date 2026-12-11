@@ -32,9 +32,6 @@ The [original files](archives/originals/README.md), [papers](papers/README.md), 
 
 I used AI tools for parts of the analysis and code.
 
-<details>
-<summary>Favorite Bitcoin joke</summary>
-
-“I lost all my BTC in a tragic boating accident.”
-
-</details>
+> “I lost all my BTC in a tragic boating accident.”
+>
+> — [Tomatocage, BitcoinTalk, March 27, 2013](https://bitcointalk.org/index.php?topic=159447.0)
