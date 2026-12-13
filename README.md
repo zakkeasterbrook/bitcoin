@@ -8,6 +8,8 @@ One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 s
 
 I tested 401 competing block rewards against the one used to pay Dustin Trammell. **Only block 278 would have changed the choice** under the January client’s 50 BTC tie-break. All 16 combinations of blocks 12, 64, 127 and 131 leave both early payments unchanged. [Read the four-reward study](chain-analysis/four-rewards/)
 
+A [19.01 BTC return to Nicholas Bohm](chain-analysis/bohm-return/) narrows those 16 combinations to four for the February wallet. The same test also excludes known January change, which limits what we can infer about ownership.
+
 ```sh
 python3 chain-analysis/four-rewards/proof.py
 ```
