@@ -10,6 +10,8 @@ I tested 401 competing block rewards against the one used to pay Dustin Trammell
 
 A [19.01 BTC return to Nicholas Bohm](chain-analysis/bohm-return/) narrows those 16 combinations to four for the February wallet. The same test also excludes known January change, which limits what we can infer about ownership.
 
+[Reconstructing Bohm’s wallet](chain-analysis/bohm-ledgers/) matches 69 later mining entries to two chain tips and tests both sides of the 19 BTC exchange.
+
 ```sh
 python3 chain-analysis/four-rewards/proof.py
 ```
