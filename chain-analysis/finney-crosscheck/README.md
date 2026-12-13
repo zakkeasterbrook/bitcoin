@@ -58,7 +58,7 @@ For both blocks, the surrounding mining counters advance by just one across a tw
 | 210 | 90, 18, 91 | 23, 122, 8 | 76,790 |
 | 278 | 7, 48, 8 | 43, 209, 28 | 259,626 |
 
-Among centers 2–278, six match the counter rule and three also match the byte rule. Through 707 the combined count reaches 13. Through 1614 it reaches 25, including **372, 419, 707 and 1233** in the Finney sample.
+Among centers 2–278, six match the counter rule and three also match the byte rule. Through 707 the combined count reaches 13. Through 1614 it reaches 26, including **372, 419, 707 and 1233** in the Finney sample.
 
 The timing calculation deliberately omits the middle timestamp. Under the January upward search, set work to the larger of zero and floor(nonce / 262144) × 262144 − 1. Divide by the time from parent to child plus one second. This grants the middle miner the entire interval. It assumes forward construction, no nonce jump and comparable surrounding clocks. See [assumptions](../four-rewards/methods.md). These are lower bounds, **not measured speeds or hardware limits**. A fast miner can produce a small bound.
 

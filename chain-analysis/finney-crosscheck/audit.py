@@ -131,6 +131,7 @@ for end in (278,707,1614):
     hits = [h for h in range(2,end+1) if pattern(h)]
     print(end,'step only',sum(step(h) for h in range(2,end+1)),'pattern',hits)
     print('between reference ranges',[h for h in hits if window(h)>0 and rate(hi)<rate(h)<rate(lo)])
+assert [sum(pattern(h) for h in range(2,end+1)) for end in (278,707,1614)] == [3,13,26]
 assert [h for h in range(2,279) if pattern(h)]==[12,210,278]
 assert {h for h in hal if pattern(h)}=={372,419,707,1233}
 assert 278-12-(E[278]-E[12])==230
