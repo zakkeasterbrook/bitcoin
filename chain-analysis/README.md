@@ -1,5 +1,7 @@
 # Chain analysis
 
+[Four early rewards](four-rewards/) tests blocks 12, 64, 127 and 131 against the January wallet selector and searches every nonce for each recorded header.
+
 [Block 18,233](block-18233/) has two valid nonces in one timestamp interval. The standalone Python proof checks all 262,144 values in that interval. The full replay covers heights 1–49,999.
 
 [Eight rewards at Bitcoin’s first difficulty increase](eight-rewards/) follows the [1,039 ExtraNonce study](extranonce-1039/) with a height-only search, archive comparisons and a separate [2008 prototype replay](eight-rewards/preview/).
