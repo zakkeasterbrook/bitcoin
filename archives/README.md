@@ -1,5 +1,7 @@
 # Historical archives
 
+[The 101-byte request in Hal Finney’s crash log](finney-101/) compares the November and January block locators and traces three startup sequences in the January 10, 2009 log.
+
 ## Whitepaper
 October 3, 2008 draft (8 pages): SHA-256 `427c63b364c6db914cf23072a09ffd53ee078397b7c6ab2d604e12865a982faa`.
 March 24, 2009 copy (9 pages): `b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553`.

@@ -1,0 +1,14 @@
+49/49 prefixes in all three lists, same order
+Peer clock 2009-01-10T19:01:20+00:00 inferred local sample 2009-01-10T19:01:24+00:00
+Block 49 2009-01-10T18:56:42+00:00 difference from peer seconds -278
+Block 50 2009-01-10T19:11:38+00:00 difference from peer seconds 618
+Model inventory 1765 bytes. SHA256 f6e9eafff33a3082f6580f60f44e21ca949be308ba39effb0cba14dc5c3c71b1
+First tip skipping genesis in the November loop 12
+November indices [0] bytes 69 matches length False
+January indices [0, 0] bytes 101 matches length True
+Model getblocks SHA256 6d3b1222d422060f4d40171fef475967ff08eb790017c3f375f91fd8ca4b524d
+Run 1 byte range [start,end) 0 14814 init line 23 connected version line 138 unfinished join offset 14785
+Run 2 byte range [start,end) 14814 21230 init line 320 connected version line 408 unfinished join offset 21201
+Run 3 byte range [start,end) 21230 27660 init line 435 connected version line 523 unfinished join offset 27631
+Runs 2 and 3 share the last 263 bytes in the original CRLF copy.
+January vector serializer matches Python model byte for byte.

@@ -8,6 +8,7 @@ One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 s
 
 | Project | What I checked |
 |---|---|
+| [Finney’s 101-byte request](archives/finney-101/) | I reconstructed a request from January 10, 2009 and found two apparent restarts in the middle of log lines. The last two runs share 263 identical ending bytes. |
 | [Eight rewards at the first difficulty increase](chain-analysis/eight-rewards/) | Eight of 648 archived rewards fit into 14 blocks. Dropping the March payment leaves five rewards spaced three blocks apart. Includes an interactive comparison and reproducible tests. |
 | [The 1,039 ExtraNonce anomaly](chain-analysis/extranonce-1039/) | I checked 69,998 three-block windows. Four show the same rise of 1,040 and fall of 1,038. Three connect separate March 2010 payments with keys from the 2020 signed message. |
 | [The first 500 blocks](datasets/README.md#the-first-500-blocks) | Rebuilt the transaction history from raw blocks. Block 496 has three inputs, one 61 BTC output, and zero fee. |

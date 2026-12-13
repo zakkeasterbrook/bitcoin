@@ -1,0 +1,8 @@
+*.bin binary
+*.h -text
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+license.txt -text
+SHA256SUMS text eol=lf
+*.md text eol=lf
