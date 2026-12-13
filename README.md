@@ -4,6 +4,8 @@ I run my own Bitcoin Core node and keep the full chain on disk. In August 2025 I
 
 One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 seconds apart**, but a published mining script counted **630 seconds**. It started the clock one block too early. Fixing that line and implementing the rule described in the article gave two different results. You can run all three calculations on the same headers. [Patoshi timing audit](chain-analysis/patoshi-timing.md)
 
+[Hal Finney’s crash log and 28 linked rewards](chain-analysis/finney-crosscheck/) show how block 12 reached his client and where the comparison with block 278 breaks down.
+
 ## Which early rewards would have changed the payment?
 
 I tested 401 competing block rewards against the one used to pay Dustin Trammell. **Only block 278 would have changed the choice** under the January client’s 50 BTC tie-break. All 16 combinations of blocks 12, 64, 127 and 131 leave both early payments unchanged. [Read the four-reward study](chain-analysis/four-rewards/)
