@@ -1,5 +1,7 @@
 # Chain analysis
 
+[Eight rewards at Bitcoin’s first difficulty increase](eight-rewards/) follows the [1,039 ExtraNonce study](extranonce-1039/) with a height-only search, archive comparisons and a separate [2008 prototype replay](eight-rewards/preview/).
+
 December 5, 2026 audit: 182 original rewards (9,100 BTC) in a spending series through block 978894. 145 compact signatures verified in the 2020 statement; 65 signing keys overlap the 182-key series. Shared message text does not establish common ownership.
 
 Blocks 30163, 30178 and 30255 share height minus extraNonce = 30055. Counter matches are evidence for candidate mining sessions, not proof of identity.

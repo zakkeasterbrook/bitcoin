@@ -1,0 +1,17 @@
+all 648 minimum eight-hit span and endpoints (14, 32247, 32260)
+without March 268 minimum eight-hit span and endpoints (36, 32225, 32260)
+without signature list 568 minimum eight-hit span and endpoints (18, 30123, 30140)
+without spending list 525 minimum eight-hit span and endpoints (18, 30123, 30140)
+Height only 5 [(7, 30134, 30140), (7, 32247, 32253)]
+Height only 6 [(8, 32247, 32254), (10, 30115, 30124)]
+Height only 7 [(11, 32247, 32257), (13, 32248, 32260)]
+Height only 8 [(14, 32247, 32260), (18, 30123, 30140)]
+Height only 9 [(20, 30121, 30140), (21, 30119, 30139)]
+648 maximal progressions of length >=5 30 shortest steps [(3, [32248, 32251, 32254, 32257, 32260]), (7, [30116, 30123, 30130, 30137, 30144, 30151])]
+268 maximal progressions of length >=5 2 shortest steps [(3, [32248, 32251, 32254, 32257, 32260]), (673, [30880, 31553, 32226, 32899, 33572])]
+31248 33263 75 116 2016 {'dense': 23, 'two': 1, 'cross': 12, 'both': 1}
+30240 34271 168 229 4032 {'dense': 158, 'two': 1, 'cross': 34, 'both': 1}
+28224 36287 266 256 8064 {'dense': 732, 'two': 9, 'cross': 64, 'both': 2}
+All 14-block windows with at least 8 on two offsets, labels ignored 741
+All selected windows of width 14 with 8+ rewards ignoring counters 1
+Boundary positions strictly separating at least one of the eight on either side 13

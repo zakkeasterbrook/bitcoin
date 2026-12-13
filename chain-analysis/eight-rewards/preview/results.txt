@@ -1,0 +1,18 @@
+Matching prefix 1307 lines. Same main.h. Next section: Messages.
+span 1295999 bits 20 required 21 passes both gates ['21']
+span 1296000 bits 20 required 20 passes both gates ['20']
+span 5183999 bits 20 required 20 passes both gates ['20']
+span 5184000 bits 20 required 20 passes both gates ['20']
+span 5184001 bits 20 required 19 passes both gates none
+span 5184001 bits 21 required 20 passes both gates ['20']
+span 5702400 bits 20 required 19 passes both gates none
+Latest possible block 1 for a first span <=60 days 2008-11-09T17:14:09+00:00
+Latest height 2880 within cutoff 2008-11-09T18:02:08+00:00
+Last linked header 000000000845517b31c6820d83f25cff46429bf136a7515fe504116427e60f8e
+Endpoint spans 47120 over 60 days 0
+Longest span and end height (4773242, 22381)
+End height 2880 seconds 2672050
+End height 31521 seconds 1920541
+End height 31748 seconds 1765046
+End height 32673 seconds 1569681
+End height 32898 seconds 1525833

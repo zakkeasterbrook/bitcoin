@@ -1,0 +1,8 @@
+Record 0 height 0 time 1221069728 bits 20 nonce 141755 000006b15d1327d67e971d1de9116bd60a3a01556c91b6ebaa416ebc0cfaa646
+Record 2880 height 2880 time 1226253728 bits 20 nonce 1235026 00000c0dd486c36aa6ebb03e28dd44bcfd4789158b7e643dabafa37faadcf817
+Record 2881 height 2880 time 1226253729 bits 20 nonce 307980 00000d6457855dab2bb7efe2405dc8972ead2a1c8c1ddc74084526d3c2d033cb
+Record 2882 height 2881 time 1226254628 bits 20 nonce 2738 00000e8f2523509cc1913df0ec8e114c61e0b47d1c91ced92bc19bc5efb8e571
+Record 2883 height 2881 time 1226254628 bits 20 nonce 594614 00000577efc8b2b49476fe8d362ceb0e7d3f79a248ec3df1c638738262884dd7
+Record 2884 height 2881 time 1226254628 bits 19 nonce 68012 000005e462518c94c2e29a193f39c0915ddd1b207b808ff9e0c90e720a76e964
+All prefix records and both parents pass the difficulty checks.
+Children at height 2881. Required bits and pass flag: ['20 1', '19 0', '19 0']

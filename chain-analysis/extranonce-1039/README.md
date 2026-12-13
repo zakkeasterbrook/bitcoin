@@ -2,6 +2,8 @@
 ### An empirical study of early Bitcoin mining
 **Zakk Easterbrook** · December 13, 2026 · [Data](scan.csv) · [Verification](verify.py) · [Release notes](RELEASE.md)
 
+[Follow-up study](../eight-rewards/) · Eight rewards around Bitcoin’s first difficulty increase
+
 Four times in ten calendar days, the mining counter rose by **1,040** and fell by **1,038** across three consecutive Bitcoin blocks. I found no other examples of this exact sequence in heights 1 through 70,000.
 
 ![Four three-block sequences of coinbase counters](windows.svg)
