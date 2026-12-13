@@ -1,0 +1,9 @@
+Outer matches 2501 zero gap 442
+Minimum repeats 3 largest positive gap 1835 [10811, 22075, 33338]
+Minimum repeats 4 largest positive gap 1039 [31521, 31748, 32673, 32898]
+Minimum repeats 5 largest positive gap 70 [7535, 30860, 41422, 43401, 50544]
+Verified gap counts across 69,998 windows.
+Verified 591 reward records including all twelve target blocks.
+Verified three March payments.
+Verified 145 message signatures against original public keys.
+Verified both later spends in the same supplied block. All checks passed.
