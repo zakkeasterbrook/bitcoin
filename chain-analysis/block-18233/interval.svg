@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="310" viewBox="0 0 940 310" role="img" aria-labelledby="name desc">
+<title id="name">Two winning nonces in the same 262,144-value interval</title>
+<desc id="desc">Scanning left to right, the public code would stop at 4,085,388,670. The blockchain records 4,085,509,670 in the same timestamp interval.</desc>
+<rect width="940" height="310" rx="16" fill="#102c35"/>
+<g font-family="system-ui, sans-serif" fill="#f5f3e8">
+<text x="42" y="43" font-size="17" letter-spacing="2">BITCOIN   /   18,233</text>
+<text x="898" y="43" text-anchor="end" font-size="17">27 JUN 2009  ·  22:44:58 UTC</text>
+<path d="M45 167H895" stroke="#68858a" stroke-width="4"/>
+<path d="M45 156v22M895 156v22" stroke="#97afb4" stroke-width="2"/>
+<path d="M488 167H880" stroke="#edbc68" stroke-width="5"/>
+<g fill="#edbc68"><circle cx="488" cy="167" r="9"/><text x="488" y="105" text-anchor="middle" font-size="19">First valid nonce</text><text x="488" y="137" text-anchor="middle" font-size="28" font-weight="bold">4,085,388,670</text></g>
+<g fill="#a3e3d2"><circle cx="880" cy="167" r="9"/><text x="895" y="105" text-anchor="end" font-size="19">Recorded nonce</text><text x="895" y="137" text-anchor="end" font-size="28" font-weight="bold">4,085,509,670</text></g>
+<text x="45" y="137" font-size="20">4,085,252,096</text>
+<text x="45" y="201" fill="#c3d3d4" font-size="17">Interval start</text>
+<text x="684" y="204" text-anchor="middle" font-size="21" fill="#edbc68">121,000 steps</text>
+<path d="M44 233H896" stroke="#547479"/>
+<text x="45" y="275" font-size="21">262,144 possible values. One timestamp. Two valid proofs of work.</text>
+</g></svg>

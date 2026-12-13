@@ -4,6 +4,14 @@ I run my own Bitcoin Core node and keep the full chain on disk. In August 2025 I
 
 One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 seconds apart**, but a published mining script counted **630 seconds**. It started the clock one block too early. Fixing that line and implementing the rule described in the article gave two different results. You can run all three calculations on the same headers. [Patoshi timing audit](chain-analysis/patoshi-timing.md)
 
+## Block 18,233 has a lower winning nonce
+
+The public 2009 miner would have stopped **121,000 steps before the answer recorded on the blockchain**. I scanned the first 49,999 blocks after genesis and found one case where both solutions fall between the same two timestamp updates. [Read the proof](chain-analysis/block-18233/) · [One-page PDF](chain-analysis/block-18233/Bitcoin-18233.pdf)
+
+```sh
+python3 chain-analysis/block-18233/proof.py
+```
+
 ## Work you can check
 
 | Project | What I checked |

@@ -1,5 +1,7 @@
 # Chain analysis
 
+[Block 18,233](block-18233/) has two valid nonces in one timestamp interval. The standalone Python proof checks all 262,144 values in that interval. The full replay covers heights 1–49,999.
+
 [Eight rewards at Bitcoin’s first difficulty increase](eight-rewards/) follows the [1,039 ExtraNonce study](extranonce-1039/) with a height-only search, archive comparisons and a separate [2008 prototype replay](eight-rewards/preview/).
 
 December 5, 2026 audit: 182 original rewards (9,100 BTC) in a spending series through block 978894. 145 compact signatures verified in the 2020 statement; 65 signing keys overlap the 182-key series. Shared message text does not establish common ownership.

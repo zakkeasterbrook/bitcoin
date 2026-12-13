@@ -14,3 +14,4 @@ These dates come from the drafts and audit records.
 | October 29–30, 2026 | Checked the [Patoshi timing calculation](chain-analysis/patoshi-timing.md) against the block headers. |
 | November 24, 2026 | Compared [email timestamps](archives/timestamp-audit.md) and [pre-release source archives](archives/source-code-audit.md). |
 | December 5, 2026 | Traced [early mining rewards](chain-analysis/README.md) and checked [NewLibertyStandard transaction matches](chain-analysis/new-liberty-standard.md). |
+| December 13, 2026 | Replayed the [nonce search at block 18,233](chain-analysis/block-18233/) and checked the same interval rule across 49,999 block headers. |
