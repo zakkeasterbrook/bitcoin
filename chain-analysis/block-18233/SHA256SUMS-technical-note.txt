@@ -1,0 +1,2 @@
+93fed287a6a7c645c68457a3dcabd98b8c649f26197588d2631678ec31f3037a  Two-Valid-Nonces-in-Bitcoin-Block-18233.pdf
+aaaa7a2195205e3d2a42ba2a0cebb9ef9901580d6dfafbec7633da3c7a074d73  bitcoin-block-18233-verification.zip

@@ -1,6 +1,6 @@
 # Block 18,233 has a lower winning nonce
 
-**Zakk Easterbrook · 13 December 2026** · [One-page PDF](Bitcoin-18233.pdf) · [Standalone proof](proof.py) · [Full scan](scan.c)
+**Zakk Easterbrook · 13 December 2026** · [One-page PDF](Bitcoin-18233.pdf) · [Standalone proof](proof.py) · [Full scan](scan.c) · [Technical note](Two-Valid-Nonces-in-Bitcoin-Block-18233.pdf) · [Verification archive](bitcoin-block-18233-verification.zip)
 
 The public 2009 Bitcoin miner counted upward and stopped at the first valid hash. For [block 18,233](https://mempool.space/block/18233), that loop would have stopped **121,000 steps before the nonce recorded on the blockchain**.
 
