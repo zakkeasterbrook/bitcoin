@@ -12,3 +12,5 @@ Audit date: November 24, 2026.
 The old main.cpp is an exact 1,307-line prefix of the complete 2,261-line file after CRLF normalization. BitcoinMiner() begins at line 1,864 in the complete file. The preserved RAR and complete TGZ have five identical source members. The earlier public repair is not claimed as an original discovery.
 
 Pinned repositories: [old archive](https://github.com/lugaxker/nakamoto-archive/tree/8405b13482ae1a1bc55d6fe5bb3a5f2f46a58ffc), [complete archive](https://github.com/lextoumbourou/opus-satoshi-research/tree/93eba9517af7235ef6a99623b293dc2ca7bd11f0).
+
+[Marketplace source comparison](marketplace-source-audit.md) follows the product and table code into the January archive.

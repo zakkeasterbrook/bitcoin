@@ -10,6 +10,19 @@ The [January 10 log](https://github.com/lugaxker/nakamoto-archive/blob/8405b1348
 
 Block 12's header reads January 9 at 04:21:28 UTC, **44 hours, 39 minutes and 26 seconds** before block 78, Hal's earliest visible reward. This establishes chain order and what the recorded installation knew. It cannot exclude another installation, deleted data or a different wallet. A peer forwarding inventory need not have mined a block.
 
+## The four rewards Dustin reported
+
+In a [January 13, 2009 email (UTC)](https://bitcoin-institute.pages.dev/entries/correspondence/dustin-trammell/2009-01-13-trammell-to-satoshi-upgrade-issues/), Dustin Trammell said four wallet entries showed *Generated (not accepted)* after he upgraded to v0.1.3. The archived January source, `ui.cpp:466–475`, distinguishes a zero-credit generation entry in the main chain from one the client cannot find in its main chain. The former displays a maturity countdown. The latter gets the *not accepted* label. This comparison uses the surviving January source as a reference for the label. Dustin's email gives no block hashes and asks why the entries were rejected, leaving the cause unresolved.
+
+A separate on-chain check shows that the rewards from heights **357** and **509** were spent as the two inputs of [transaction `6f7cf958…6168516` in block 728](https://mempool.space/tx/6f7cf9580f1c2dfb3c4d5d043cdbb128c640e3f20161245aa7372e9666168516). The inputs reference output zero of these coinbase transactions:
+
+| Reward height | Coinbase transaction ID |
+|---:|---|
+| 357 | `2db69558056d0132d9848851fd20329be9cd590fa5ae2b3c55f58931f42e27f7` |
+| 509 | `ff3dc8b461305acc5900d31602f2dafebfc406e5b050b14a352294f0965e0bf6` |
+
+The transaction links the two rewards at spending time. The email does not identify either reward, and the spend does not identify the operator of the peer in Finney's log. The surviving records leave Dustin's first mining time open.
+
 ## A new cross-check on the wallet image
 
 The [later wallet screenshot](https://1stbitcoinminer.com/img/25_Hals_Wallet_Forbes.png) shows 12 mined credits of 50 BTC and one 10 BTC receipt. The [transcription](../four-rewards/visible.csv) uses date, minute and address fragments. All 12 mined minutes match in Pacific standard time. The raw header and centered median give the same minute in all 12 cases. The receipt shows 19:24 PST, while block 170 is stamped 19:30:25. A receipt can precede confirmation. There are no numeric confirmation depths to recover a unique viewing height from this image.
