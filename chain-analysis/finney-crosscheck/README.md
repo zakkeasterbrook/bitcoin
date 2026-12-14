@@ -10,9 +10,11 @@ The [January 10 log](https://github.com/lugaxker/nakamoto-archive/blob/8405b1348
 
 Block 12's header reads January 9 at 04:21:28 UTC, **44 hours, 39 minutes and 26 seconds** before block 78, Hal's earliest visible reward. This establishes chain order and what the recorded installation knew. It cannot exclude another installation, deleted data or a different wallet. A peer forwarding inventory need not have mined a block.
 
-## The four rewards Dustin reported
+## Dustin’s rejected blocks and the 100 BTC self-transfer
 
-In a [January 13, 2009 email (UTC)](https://bitcoin-institute.pages.dev/entries/correspondence/dustin-trammell/2009-01-13-trammell-to-satoshi-upgrade-issues/), Dustin Trammell said four wallet entries showed *Generated (not accepted)* after he upgraded to v0.1.3. The archived January source, `ui.cpp:466–475`, distinguishes a zero-credit generation entry in the main chain from one the client cannot find in its main chain. The former displays a maturity countdown. The latter gets the *not accepted* label. This comparison uses the surviving January source as a reference for the label. Dustin's email gives no block hashes and asks why the entries were rejected, leaving the cause unresolved.
+In a [January 12, 2009 email](https://bitcoin-institute.pages.dev/entries/threads/correspondence/dustin-trammell/), sent at **05:14:04 UTC** (January 11 in Central time), Dustin reported two generated entries with zero credit. The report came after the recorded header time of Hal’s block 78.
+
+In a [January 13, 2009 email (UTC)](https://bitcoin-institute.pages.dev/entries/correspondence/dustin-trammell/2009-01-13-trammell-to-satoshi-upgrade-issues/), Dustin Trammell said four wallet entries showed *Generated (not accepted)* after he upgraded to v0.1.3. The archived January source, `ui.cpp:466–475`, distinguishes a zero-credit generation entry in the main chain from one the client cannot find in its main chain. The former displays a maturity countdown. The latter gets the *not accepted* label. This comparison uses the surviving January source as a reference for the label. In his [January 13 reply](https://bitcoin-institute.pages.dev/entries/correspondence/dustin-trammell/2009-01-13-satoshi-to-trammell-send-coins/), Satoshi attributed the rejection to a blocked communications thread. He explained that the client could neither broadcast blocks it found nor receive subsequent updates and said v0.1.3 fixed the bug. The correspondence supplies the developer’s diagnosis. It gives no block hashes or discovery times for the four entries.
 
 A separate on-chain check shows that the rewards from heights **357** and **509** were spent as the two inputs of [transaction `6f7cf958…6168516` in block 728](https://mempool.space/tx/6f7cf9580f1c2dfb3c4d5d043cdbb128c640e3f20161245aa7372e9666168516). The inputs reference output zero of these coinbase transactions:
 
@@ -21,7 +23,9 @@ A separate on-chain check shows that the rewards from heights **357** and **509*
 | 357 | `2db69558056d0132d9848851fd20329be9cd590fa5ae2b3c55f58931f42e27f7` |
 | 509 | `ff3dc8b461305acc5900d31602f2dafebfc406e5b050b14a352294f0965e0bf6` |
 
-The transaction links the two rewards at spending time. The email does not identify either reward, and the spend does not identify the operator of the peer in Finney's log. The surviving records leave Dustin's first mining time open.
+In a [January 18 email](https://bitcoin-institute.pages.dev/entries/threads/correspondence/dustin-trammell/), Dustin said he sent **100 BTC from his work wallet to his home wallet** and reported the receiving address as `12higDjoCCNXSA95xZMWUdPvXNmkAduhWv`. The linked transaction’s sole output pays exactly **100 BTC** to that address. The amount and destination match support Dustin’s account of controlling these rewards at spending time. Satoshi explained that the name shown by the wallet was drawn from the local address book. That label provides no independent evidence about the sender or miner.
+
+The original miner, any connection between the two rewards and the four rejected entries, and the operator of the peer in Finney’s log remain unidentified. Dustin’s first mining time is still open.
 
 ## A new cross-check on the wallet image
 
