@@ -1,5 +1,7 @@
 # Bitcoin
 
+[One bitcoin, eleven remainders and 588 mining rewards](chain-analysis/one-bitcoin/) traces a 2011 payment that links the funding histories of two 10,000 BTC deposits. Includes an offline verifier.
+
 I run my own Bitcoin Core node and keep the full chain on disk. In August 2025 I used it to decode the newspaper headline in the genesis block. The next day I had a local web explorer showing block 699,999, its coinbase, and a count of 292 transactions. [Explorer notes](node/explorer.md)
 
 One timestamp sent me back through 50,000 headers. Blocks 264 and 265 are **71 seconds apart**, but a published mining script counted **630 seconds**. It started the clock one block too early. Fixing that line and implementing the rule described in the article gave two different results. You can run all three calculations on the same headers. [Patoshi timing audit](chain-analysis/patoshi-timing.md)
