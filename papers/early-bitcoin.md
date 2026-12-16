@@ -52,21 +52,21 @@ The verifier checks 614 transaction IDs, 639 signatures and 24 inclusion proofs 
 
 ## Reproduce the results
 
-From the repository root, run these checks with Python 3. The first command alone tests the two solutions in the interval. The larger mining scan has [separate instructions](../chain-analysis/block-18233/#reproduce-the-scans).
+From the repository root, run these checks with Python 3.12. The transaction verifier needs the Python `cryptography` package and regenerates three CSV files in its directory. Use a clean checkout. The first command alone tests the two solutions in the interval. The larger mining scan has [separate instructions](../chain-analysis/block-18233/#reproduce-the-scans).
 
 ```sh
 python3 chain-analysis/block-18233/proof.py
 python3 chain-analysis/four-rewards/proof.py
 python3 chain-analysis/bohm-return/check.py
 python3 chain-analysis/bohm-ledgers/reconstruct.py
-python3 chain-analysis/one-bitcoin/verify.py
+(cd chain-analysis/one-bitcoin && python3 verify.py)
 ```
 
 For a replication or correction, please include the commit, command, expected result and observed result. Cite the section title, author, version and commit you used.
 
 ## Next study
 
-**How often can a block distinguish between mining algorithms?** I plan to extend the interval search through height 100,000. Before scanning the additional blocks, I’ll publish the eligibility rules and test them on block 18,233 and the near miss at 44,671. A second implementation should check every candidate against its full target.
+**How often can a block distinguish between mining algorithms?** I propose extending the interval search through height 100,000. Before scanning the additional blocks, the first step would be to publish the eligibility rules and test them on block 18,233 and the near miss at 44,671. A second implementation should check every candidate against its full target.
 
 The deliverables are a numbered list of tested heights, header fingerprints, runnable code, compute costs and a report covering every match, including a zero-result outcome. The first 49,999 heights will be reported separately so readers can distinguish the original observations from the extension.
 
