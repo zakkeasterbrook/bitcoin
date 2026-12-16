@@ -1,5 +1,7 @@
 # Papers and technical notes
 
+[What early Bitcoin software can tell us about the blockchain](early-bitcoin.md) brings together the block 18,233 proof, early wallet reconstruction and 588-reward study. Includes offline checks and a proposed replication project.
+
 - [Whitepaper comparison](../archives/whitepaper-comparison.md)
 - [Email timestamp audit](../archives/timestamp-audit.md)
 - [Pre-release source audit](../archives/source-code-audit.md)
