@@ -1,4 +1,8 @@
-# Bitcoin
+# Early Bitcoin research
+
+**[Read the three research notes](papers/early-bitcoin.md)** · [Reproduce the results](papers/early-bitcoin.md#reproduce-the-results) · [Proposed follow-up study](papers/early-bitcoin.md#next-study)
+
+Two different nonces solve Bitcoin block 18,233. Why did the chain record the higher one? I use archived software and raw blockchain data to test questions about early mining, wallet behavior and transaction history.
 
 [One bitcoin, eleven remainders and 588 mining rewards](chain-analysis/one-bitcoin/) traces a 2011 payment that links the funding histories of two 10,000 BTC deposits. Includes an offline verifier.
 
