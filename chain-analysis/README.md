@@ -1,5 +1,7 @@
 # Chain analysis
 
+[Block 78](block-78/) has two earlier proof-of-work solutions at different timestamps. Together they rule out a narrow range of constant mining speeds under the January 2009 search model. Includes a standalone Python proof and a full replay.
+
 [Four early rewards](four-rewards/) tests blocks 12, 64, 127 and 131 against the January wallet selector and searches every nonce for each recorded header.
 
 [Block 18,233](block-18233/) has two valid nonces in one timestamp interval. The standalone Python proof checks all 262,144 values in that interval. The full replay covers heights 1–49,999.

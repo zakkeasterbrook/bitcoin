@@ -4,6 +4,8 @@
 
 Two different nonces solve Bitcoin block 18,233. Why did the chain record the higher one? I use archived software and raw blockchain data to test questions about early mining, wallet behavior and transaction history.
 
+[Block 78](chain-analysis/block-78/) has two earlier proof-of-work solutions at different timestamps. Together they rule out a narrow range of constant mining speeds under the January 2009 search model. Includes a standalone Python proof and a full replay.
+
 [One bitcoin, eleven remainders and 588 mining rewards](chain-analysis/one-bitcoin/) traces a 2011 payment that links the funding histories of two 10,000 BTC deposits. Includes an offline verifier.
 
 I run my own Bitcoin Core node and keep the full chain on disk. In August 2025 I used it to decode the newspaper headline in the genesis block. The next day I had a local web explorer showing block 699,999, its coinbase, and a count of 292 transactions. [Explorer notes](node/explorer.md)
